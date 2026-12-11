@@ -23,6 +23,5 @@ export function canBook(bookings: readonly Booking[], request: Booking): boolean
     if (b.room !== request.room) continue;
     if (request.start < b.end && b.start < request.end) return false;
   }
-  (bookings as Booking[]).push(request);
   return true;
 }
