@@ -94,7 +94,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | CP2 Design | 2026-12-11 | 805f751 | — | Designed navigation, layouts and UML |
 | CP3 Prototype | 2026-12-11 | 25f95cb | — | Pushed first static site |
 | CP4 Quality | 2026-12-11 | 4621607 | — | Verified locale, form, layout and keyboard; incorporated agent review |
-| CP5 Launch | — | — | — | Planned |
+| CP5 Launch | 2026-12-11 UTC | e0b7e02 | — | Prepared single-file build and reviewed owner screenshots after upload |
 
 ## 3. Task 2 — content, privacy and ethics
 
@@ -263,7 +263,9 @@ The remaining constraints are recorded in CP1 and the attached handout. The full
 | T-13 | maintainability | Compare locale keys and runtime size | All translation keys equal and runtime below 100 KB | All translation keys equal and runtime below 100 KB | PASS | Local Chromium |
 | T-15 | accessibility | Compare mobile control order with DOM | Controls follow visual reading order | Controls follow visual reading order | PASS | Local Chromium |
 | T-14 | browser compatibility | Inspect the rendered home page | Dark theme stylesheet applies | Dark theme stylesheet applies | PASS | Local Chromium |
-| T-16 | deployed-site | Open the hosted home page and inspect the styling in the owner's screenshot | Dark theme, constrained layout and orange orbit | Browser default styling and no orbit | FAIL | Owner screenshot, initial upload to osa.42web.io |
+| T-16 | deployed-site | Inspect the owner’s screenshot of the initial upload | Dark theme and orange orbit | Browser default styling and no orbit | FAIL | Initial hosted desktop |
+| T-17 | deployed-site | Inspect the follow-up screenshots | Theme and three language versions render | Dark theme and orbit render, and Kazakh, Russian and English content is visible across the captures | PASS | Owner-provided hosted desktop screenshots |
+| T-18 | deployed-site | Inspect the English sample calculator result | Values: 3 · Mean: 66.67 | Values: 3 · Mean: 66.67 | PASS | Owner-provided hosted desktop screenshot |
 
 ### 7.3 Automated checks
 
@@ -276,7 +278,7 @@ T-07 PASS: Values: 3 · Mean: 66.67
 T-11 PASS: No horizontal overflow in any locale
 ```
 
-See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. The hosted result below comes from the owner’s screenshot.
+See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. The hosted observations T-16–T-18 come from the owner’s screenshots.
 
 ### 7.4 Manual user test
 
@@ -288,7 +290,7 @@ See [unfiltered browser results](evidence/browser-results.json), [desktop captur
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | Pending hosted verification | No release verified on InfinityFree yet |
+| HTTPS | Public URL recorded | Owner’s screenshots show the domain. The cloud proxy denied direct verification of the TLS connection. |
 | Input validation | Implemented | T-07–T-10; bounds and decimal syntax, status feedback |
 | Secret handling | No site credentials | Static assets, no requests from form, CSP blocks submission |
 | Authentication | none | Only public content |
@@ -328,24 +330,24 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 
 | Field | Value |
 | --- | --- |
-| Public URL (https://…) | https://osa.42web.io/ — initial HTML visible in the owner’s screenshot, with styling missing |
-| Final commit | Pending hosted release |
-| Release tag | Pending hosted release |
-| Launch date | Pending |
+| Public URL (https://…) | https://osa.42web.io/ |
+| Final commit | e0b7e02 — source used to generate the single-file release |
+| Release tag | tsis-01-release |
+| Launch date | 2026-12-11 UTC (2026-12-12 in Almaty) |
 | Hosting limitations | SSL and file deployment depend on access to InfinityFree panel. |
-| Known limitations | Chromium checked locally. Human user test, hosted checks and release are pending. |
+| Known limitations | Owner screenshots document desktop rendering. Hosted mobile, destination links, invalid input and independent TLS verification remain outstanding. |
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | Pending | Local checks passed |
-| Every navigation path | Pending | Local checks passed |
-| Every asset (images, fonts, styles) | FAIL | Owner’s screenshot shows the initial upload without CSS. Cloud proxy blocked an independent request for the stylesheet. |
-| Every form | Pending | Local calculator checked |
+| Every language | PASS | Kazakh, Russian and English are visible across the owner’s captures. |
+| Every navigation path | Pending | The screenshots show links. Their destinations were tested only in the local run. |
+| Every asset (images, fonts, styles) | PASS | The follow-up desktop capture shows the dark theme, CSS orbit and typography. The build uses system fonts and no images. |
+| Every form | PASS | The only form produces 66.67 for 25, 75, 100 in the hosted English view. Invalid input was checked locally. |
 | Mobile layout | Pending | Local 360px layout checked |
 
-An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. Hosted upload and release verification remain pending.
+An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. The owner’s follow-up screenshots show the restored desktop styling and a working sample calculation. [Hosted observations](evidence/hosted-observations.md) record the limits of that evidence.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -354,8 +356,7 @@ An optional single-file build was prepared from the same four runtime sources. I
 | E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
 | A1 | 1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring |
 | L1 | section 1 needs: the plan must be free, and say so |
-| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
-| L14 | section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every form, mobile |
+| L14 | section 9.2: PASS or FAIL for every navigation, mobile |
 | L15 | section 10: 17 words, the task asks for 400-600 |
 
 ## 10. Reflection
