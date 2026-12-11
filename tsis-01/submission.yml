@@ -1,0 +1,43 @@
+schema: 1
+assignment: "tsis-01"
+student:
+  name: "Nurtaev Ospanali"
+  student_id: # Omitted from public repository at user's request.
+  group:
+  github: "Osssaaa"
+assistant:
+  tool: "OpenAI Codex"
+  model: "GPT-6 (exact build not displayed)"
+site:
+  url: "https://osa.42web.io/"
+  final_commit: "e0b7e020f3d6684bf444df80ec136d0181f2f5bf"
+  release_tag: "tsis-01-release"
+  launch_date: "2026-12-11" # UTC; 12 December in Almaty.
+  languages: [kk, ru, en]
+  authentication: none
+counts:
+  functional_requirements: 8
+  nonfunctional_requirements: 7
+  user_stories: 6
+  acceptance_criteria: 6
+  tests: 18
+  tests_passed: 17
+  exchanges: 1
+checker:
+  pass: 21
+  fail: 5
+  error: 0
+  commit: "e0b7e02"
+  known_fails: [E1, A1, L1, L14, L15]
+review_findings:
+  - "T-15: DOM order follows mobile visual order, verified in Chromium"
+  - "NFR-03: language button names begin with visible labels in site/index.html"
+  - "NFR-05: site/index.html enforces same-origin assets and blocks form submission with CSP"
+honesty:
+  free_plans_only: # Assistant plan unconfirmed.
+  content_truthful: yes
+  no_private_data_published: yes
+  permissions_obtained: yes
+  translations_reviewed: no
+  runs_unedited: yes
+  ai_usage_disclosed: no # Full exchange record pending.

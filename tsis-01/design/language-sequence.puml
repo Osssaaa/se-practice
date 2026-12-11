@@ -1,0 +1,12 @@
+@startuml
+actor Visitor
+boundary "Static page" as Page
+control "Locale controller" as Locale
+database "Browser storage" as Storage
+Visitor -> Page: Select language
+Page -> Locale: Apply requested locale
+Locale -> Page: Replace text and metadata
+Locale -> Storage: Save preference if available
+Locale -> Page: Re-render active result
+Page --> Visitor: Same document and anchor
+@enduml

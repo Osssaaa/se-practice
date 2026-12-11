@@ -1,0 +1,4 @@
+PASS: single-file build applies the expected dark theme
+PASS: all three locales render, with a local screenshot per language
+PASS: calculator accepts sample values and rejects out-of-range input
+PASS: mobile layout fits and Chromium reports no console errors

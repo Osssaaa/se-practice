@@ -1,0 +1,7 @@
+# AI usage disclosure
+
+OpenAI Codex prepared the requirements draft, design sources, static website, translation drafts, browser checks and report. A separate Codex agent reviewed the first prototype. Its code review informed the mobile focus order, language labels, locale initialization and CSP.
+
+The public name and planned InfinityFree hostname were supplied by the account holder. The two work entries refer to GitHub content. No other biographical claims, photos, grades or contact details were added. Automated browser evidence comes from Chromium on this Cloud machine.
+
+The owner still needs to review translations personally and write the independent reflection. The AI record is incomplete and the project report identifies what is pending.
