@@ -1,0 +1,24 @@
+code | port 8060
+T1 PASS HTTP 200 {"status": "OK", "total": "150.00"}
+T2 PASS HTTP 200 {"status": "OK", "total": "0.01"}
+T3 PASS HTTP 200 {"status": "OK", "total": "48000.00"}
+T4 PASS HTTP 400 {"status": "INVALID", "total": null}
+T5 PASS HTTP 400 {"status": "INVALID", "total": null}
+T6 PASS HTTP 400 {"status": "INVALID", "total": null}
+T7 PASS HTTP 200 {"status": "OK", "total": "150.00"}
+T8 PASS HTTP 409 {"status": "UNAVAILABLE", "total": null}
+R1 PASS HTTP 400 {"status": "INVALID", "total": null}
+R2 PASS HTTP 400 {"status": "INVALID", "total": null}
+R3 PASS HTTP 400 {"status": "INVALID", "total": null}
+lowcode | port 8061
+T1 PASS HTTP 200 {"status": "OK", "total": "150.00"}
+T2 PASS HTTP 200 {"status": "OK", "total": "0.01"}
+T3 PASS HTTP 200 {"status": "OK", "total": "48000.00"}
+T4 PASS HTTP 400 {"status": "INVALID", "total": null}
+T5 PASS HTTP 400 {"status": "INVALID", "total": null}
+T6 PASS HTTP 400 {"status": "INVALID", "total": null}
+T7 PASS HTTP 200 {"status": "OK", "total": "150.00"}
+T8 PASS HTTP 409 {"status": "UNAVAILABLE", "total": null}
+R1 PASS HTTP 400 {"status": "INVALID", "total": null}
+R2 PASS HTTP 400 {"status": "INVALID", "total": null}
+R3 PASS HTTP 400 {"status": "INVALID", "total": null}

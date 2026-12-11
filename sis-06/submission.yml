@@ -1,0 +1,52 @@
+schema: 1
+assignment: "sis-06"
+
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  group: "16-19"
+  github: Osssaaa
+
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+
+app:
+  name: Booth Quote
+  language: Python
+  lowcode_platform: Node-RED
+  starting_version: new
+
+counts:
+  test_cases: 8
+  code_pass: 8
+  lowcode_pass: 8
+  findings: 7
+  findings_confirmed: 5
+  fixes: 2
+  exchanges: 2
+
+decision:
+  selected: code-based
+  release: ready-with-conditions
+
+checker:
+  pass: 22
+  fail: 0
+  error: 0
+  commit: d01e6db
+  known_fails: []
+
+review_findings:
+  - Finding 1 was confirmed in code/server.py. R1 rejects an additional field.
+  - Finding 2 was confirmed in code/server.py. R2 rejects a repeated field.
+  - Finding 3 was confirmed against the original fixture. R3 checks precedence.
+
+honesty:
+  tests_written_first: yes
+  review_was_read_only: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: no
+  ai_usage_disclosed: yes
