@@ -1,5 +1,7 @@
 # AI usage disclosure
 
+The project owner reports using Free ChatGPT. The documented repository work and review below used OpenAI Codex. [English follow-up prompts](ai-prompts.md) were prepared after launch.
+
 OpenAI Codex prepared the requirements draft, design sources, static website, translation drafts, browser checks and report. A separate Codex agent reviewed the first prototype. Its code review informed the mobile focus order, language labels, locale initialization and CSP.
 
 The public name and planned InfinityFree hostname were supplied by the account holder. The two work entries refer to GitHub content. No other biographical claims, photos, grades or contact details were added. Automated browser evidence comes from Chromium on this Cloud machine.

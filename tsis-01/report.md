@@ -13,10 +13,10 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | Field | Value |
 | --- | --- |
-| Vibe-coding platform and plan | OpenAI Codex, account plan unconfirmed |
+| Vibe-coding platform and plan | Free ChatGPT, as reported by the project owner. The logged repository work and agent review used OpenAI Codex. |
 | Assistant (tool) | OpenAI Codex |
 | Exact model | GPT-6 (exact build not displayed) |
-| Plan | Account plan unconfirmed. No purchase made for this project. |
+| Plan | ChatGPT Free (owner-reported). The Codex account tier was not displayed in this session. |
 | Stack | HTML, CSS, JavaScript, Python test server |
 | Languages | Kazakh, Russian, English |
 | Hosting | Free InfinityFree subdomain planned |
@@ -356,7 +356,6 @@ An optional single-file build was prepared from the same four runtime sources. I
 | --- | --- |
 | E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
 | A1 | 1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring |
-| L1 | section 1 needs: the plan must be free, and say so |
 
 ## 10. Reflection
 

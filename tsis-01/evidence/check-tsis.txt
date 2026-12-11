@@ -11,7 +11,7 @@ PASS   D2   design/: desktop and mobile wireframes                              
 FAIL   E1   evidence/: launch screenshots, desktop and mobile                                     no real screenshot evidence/launch-desktop or launch-mobile.png
 PASS   E2   evidence/: one screenshot per language                                                screenshots for en, kk, ru
 FAIL   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring
-FAIL   L1   report 1: platform (free), assistant, model, stack, languages, hosting                section 1 needs: the plan must be free, and say so
+PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosting                setup recorded
 PASS   L2   report 2.1-2.2: the baseline; 8+ FR; 6+ NFR covering the seven qualities              baseline, 8 FR, 7 NFR, seven qualities
 PASS   L3   report 2.3: 6+ stories; Given / When / Then criteria for each                         6 stories, 6 criteria
 PASS   L4   report 2.4-2.5: a prioritized backlog in 2+ iterations; checkpoints CP1-CP5           4 backlog items in 2 iterations; five checkpoints
@@ -27,6 +27,6 @@ PASS   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 r
 PASS   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        https://osa.42web.io/, commit e0b7e02, deployed checks recorded
 PASS   L15  report 10: the reflection, 400-600 words                                              474 words
 ------------------------------------------------------------------------------
-SUMMARY pass=23 fail=3 error=0   (26 checks)
+SUMMARY pass=24 fail=2 error=0   (26 checks)
 Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
 One you report and explain costs you nothing extra. One you hide costs the whole criterion.

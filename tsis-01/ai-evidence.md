@@ -1,6 +1,6 @@
 # TSIS #01 — AI Evidence
 
-One complete reviewing-agent exchange is recorded below. CP3 stores the first code output as commit `25f95cb`. Complete unedited records for planning, implementation, testing, debugging and refactoring remain outstanding.
+One complete reviewing-agent exchange is recorded below. CP3 stores the first code output as commit `25f95cb`. Complete unedited records for planning, implementation, testing, debugging and refactoring remain outstanding. [Prepared English prompts and a recording template](ai-prompts.md) are available for follow-up exchanges.
 
 ## Exchange 1
 

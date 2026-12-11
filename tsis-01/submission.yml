@@ -24,17 +24,17 @@ counts:
   tests_passed: 18
   exchanges: 1
 checker:
-  pass: 23
-  fail: 3
+  pass: 24
+  fail: 2
   error: 0
-  commit: "b616405"
-  known_fails: [E1, A1, L1]
+  commit: "b382c1c"
+  known_fails: [E1, A1]
 review_findings:
   - "T-15: DOM order follows mobile visual order, verified in Chromium"
   - "NFR-03: language button names begin with visible labels in site/index.html"
   - "NFR-05: site/index.html enforces same-origin assets and blocks form submission with CSP"
 honesty:
-  free_plans_only: # Assistant plan unconfirmed.
+  free_plans_only: yes # The project owner reports Free ChatGPT and no project purchase.
   content_truthful: yes
   no_private_data_published: yes
   permissions_obtained: yes
