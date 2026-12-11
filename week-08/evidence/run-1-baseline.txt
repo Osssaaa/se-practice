@@ -1,0 +1,21 @@
+
+ RUN  v2.1.9 /home/claude/se-practice/week-08/app
+
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T01 free slot in an empty schedule is available
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T02 free slot between existing bookings is available
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T03 exact duplicate of an existing booking is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T04 partial overlap at the start is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T05 partial overlap at the end is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T06 request fully inside an existing booking is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T07 request fully containing an existing booking is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T08 same time in a different room is available
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T09 start equal to end is invalid
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T10 start after end is invalid
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T11 request starting before opening is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T12 request ending after closing is refused
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T13 full opening-hours slot in an empty room is available
+ ✓ tests/booking.test.ts > canBook — Week 07 suite > T14 asking twice gives the same answer
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+
