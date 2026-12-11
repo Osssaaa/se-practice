@@ -7,10 +7,13 @@ palettes, hosted account, paid plan or third-party service is required.
 From `sis-06` with Node.js 24 and npm, run:
 
 ```sh
-npm ci --prefix lowcode
+dependency_dir=/workspace/scratch/sis-06-node-red
+mkdir -p "$dependency_dir" /workspace/scratch/npm-cache
+cp lowcode/package.json lowcode/package-lock.json "$dependency_dir/"
+npm ci --prefix "$dependency_dir" --cache /workspace/scratch/npm-cache --no-audit --no-fund
 runtime_dir=$(mktemp -d)
 cp lowcode/flows.json "$runtime_dir/flows.json"
-lowcode/node_modules/.bin/node-red --userDir "$runtime_dir" --settings "$PWD/lowcode/settings.js"
+"$dependency_dir/node_modules/.bin/node-red" --userDir "$runtime_dir" --settings "$PWD/lowcode/settings.js"
 ```
 
 Open the local editor at `http://127.0.0.1:8061/editor/`, or call the HTTP endpoint
