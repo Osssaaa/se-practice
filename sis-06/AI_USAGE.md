@@ -9,8 +9,7 @@ Node-RED's built-in AI was unused. The eight common cases were committed before
 either implementation. Every PASS came from a real local response. The review
 agent was instructed to work read-only and reported no writes. The workspace did
 permit edits technically. The coding assistant assessed the findings and
-generated the engineering judgment in the report. This disclosure is unsigned
-pending student verification and the personally authored reflection.
+generated the engineering judgment in the report. Codex also drafted the reflection at the student's request, as disclosed in the report. This disclosure is unsigned pending student verification.
 
 The application and test inputs are fictional. The declaration identifies the
 student as required by the course. The project uses no application credentials.

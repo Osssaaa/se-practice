@@ -1,7 +1,7 @@
 # SIS #06 — Report
 
 **Name:** Ospanali Nurtayev  
-**Group:** Pending student entry  
+**Group:** 16-19  
 **Date:** 2026-12-11
 
 ## 1. Setup
@@ -277,7 +277,13 @@ The selected Python version is ready for a local demonstration using fictional i
 
 ## 10. Reflection
 
-<!-- The course worksheet reserves this 150–200 word reflection for the student's own writing without the assistant. -->
+*AI-drafted at the student's request. The course worksheet calls for a personally written reflection.*
+
+The most useful part of the AI review was its focus on inputs that looked valid at first glance. The original Python implementation checked that the three required fields were present, so it accepted an extra currency field. It also used the first value when minutes appeared twice. Neither behavior showed up in the eight original cases. The review prompted two regression checks, and the recorded results show that both versions now return HTTP 400 for those inputs.
+
+One review observation needed a scope check. The built-in Python server returned an HTML 404 on unknown paths. The contract only promises structured JSON for the quote route, so the evidence supports documenting that behavior without treating it as a defect in the feature.
+
+Node-RED made the three response branches easy to see, and running the same requests against both versions gave a fair basis for comparison. The Python version still fits this feature better because its validation rules are easy to inspect in a short diff and it avoids the additional Node-RED dependency tree. The npm audit findings matter for deployment even though the functional tests passed.
 
 **Next improvement:** Add a repeatable cross-runtime parity test for canonical query decoding and response precedence.
 
@@ -311,5 +317,4 @@ The selected Python version is ready for a local demonstration using fictional i
 
 | Check | Why it stays |
 | --- | --- |
-| L16 | The 150–200 word personal reflection must be completed by the student. |
-| D2 and D3 (declaration validator) | The group is unverified and the student ID is withheld from this public PR. |
+| None | All automated report checks passed. |
