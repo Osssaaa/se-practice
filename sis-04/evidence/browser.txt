@@ -1,0 +1,1 @@
+Browser checks passed: filtered results, blocked room, empty state, immediate switch, preserved times and no horizontal overflow at 393px.

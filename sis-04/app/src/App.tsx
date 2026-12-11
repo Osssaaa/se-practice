@@ -1,89 +1,106 @@
 import { useState } from 'react';
+import { checkRoom } from './booking';
+import { filterRooms } from './filter';
+import { ROOMS } from './rooms';
 
-// Starter for SIS #04, for students with no Week 07 / Week 08 project (declare: starter).
-// The availability decision lives INSIDE this component on purpose: your refactoring (Task 3)
-// moves it into src/booking.ts as canBook({ start, end, now, blocked, bookings }), the rooms into
-// src/rooms.ts and the new filter into src/filter.ts, without changing what AC1-AC6 decide.
-
-type Interval = { start: number; end: number };
-type Room = { id: string; name: string; blocked: boolean; bookings: Interval[] };
-
-const ROOMS: Room[] = [
-  { id: 'a101', name: 'Room A-101', blocked: false, bookings: [{ start: 600, end: 660 }] },
-  { id: 'b204', name: 'Room B-204', blocked: false, bookings: [] },
-];
-
+const equipmentOptions = [...new Set(ROOMS.flatMap(room => room.equipment))];
 const toMinutes = (value: string) => {
-  const [h, m] = value.split(':').map(Number);
-  return h * 60 + m;
+  const [hours, minutes] = value.split(':').map(Number);
+  return hours * 60 + minutes;
 };
-const fmt = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const formatTime = (minutes: number) =>
+  [Math.floor(minutes / 60), minutes % 60].map(part => String(part).padStart(2, '0')).join(':');
 
 export default function App() {
+  const [attendees, setAttendees] = useState('1');
+  const [equipment, setEquipment] = useState<string[]>([]);
   const [roomId, setRoomId] = useState('a101');
   const [now, setNow] = useState('09:00');
-  const [blocked, setBlocked] = useState(false);
-  const [start, setStart] = useState('11:00');
-  const [end, setEnd] = useState('12:00');
+  const [start, setStart] = useState('10:00');
+  const [end, setEnd] = useState('11:00');
   const [endOfDay, setEndOfDay] = useState(false);
-  const [result, setResult] = useState<boolean | null>(null);
-  const [error, setError] = useState('');
+  const [checked, setChecked] = useState(false);
 
-  const room = ROOMS.find(r => r.id === roomId)!;
-
-  function check() {
-    setResult(null);
-    if (!start || !now || (!end && !endOfDay)) {
-      setError('Fill in the current time, the start and the end.');
-      return;
-    }
-    const s = toMinutes(start);
-    const e = endOfDay ? 1440 : toMinutes(end);
-    const n = toMinutes(now);
-    if (!(s < e)) {
-      setError('The end time must be after the start time.');
-    } else {
-      setError('');
-    }
-
-    let ok = true;
-    if (!(0 <= s && s < e && e <= 1440)) ok = false;
-    else if (!(s > n)) ok = false;
-    else if (e - s > 120) ok = false;
-    else if (blocked) ok = false;
-    else {
-      for (const b of room.bookings) {
-        if (s < b.end && e > b.start) {
-          ok = false;
-          break;
-        }
-      }
-    }
-    setResult(ok);
-  }
+  const matches = filterRooms(ROOMS, { attendees: Number(attendees) || 1, equipment });
+  const room = matches.find(candidate => candidate.id === roomId) ?? matches[0];
+  const complete = Boolean(now && start && (end || endOfDay));
+  const available = room && complete && checkRoom(ROOMS, room.id, {
+    now: toMinutes(now), start: toMinutes(start), end: endOfDay ? 1440 : toMinutes(end),
+  });
 
   return (
     <main className="page">
-      <h1>Smart Campus Room Availability</h1>
-      <div className="row">
-        <label>Room
-          <select value={roomId} onChange={e => setRoomId(e.target.value)}>
-            {ROOMS.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
-          </select>
-        </label>
-        <label>Current time<input type="time" value={now} onChange={e => setNow(e.target.value)} /></label>
-        <label>Start<input type="time" value={start} onChange={e => setStart(e.target.value)} /></label>
-        <label>End<input type="time" value={end} disabled={endOfDay} onChange={e => setEnd(e.target.value)} /></label>
-        <label className="inline"><input type="checkbox" checked={endOfDay} onChange={e => setEndOfDay(e.target.checked)} /> Ends at 24:00</label>
-        <label className="inline"><input type="checkbox" checked={blocked} onChange={e => setBlocked(e.target.checked)} /> Room blocked</label>
+      <header>
+        <p className="brand">Smart Campus</p>
+        <h1>Room availability</h1>
+      </header>
+
+      <div className="workspace">
+        <section className="panel">
+          <h2>Find a room</h2>
+          <label className="field">Attendees
+            <input type="number" min="1" value={attendees} onChange={event => setAttendees(event.target.value)} />
+          </label>
+          <fieldset>
+            <legend>Required equipment</legend>
+            <div className="chips">
+              {equipmentOptions.map(item => (
+                <label className="chip" key={item}>
+                  <input type="checkbox" checked={equipment.includes(item)}
+                    onChange={event => setEquipment(event.target.checked
+                      ? [...equipment, item] : equipment.filter(value => value !== item))} />
+                  {item}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+          <p className="match-count" role="status">{matches.length} {matches.length === 1 ? 'matching room' : 'matching rooms'}</p>
+          {matches.length === 0 ? (
+            <p className="empty">No rooms match your requirements. Reduce the attendee count or remove equipment filters.</p>
+          ) : (
+            <fieldset className="rooms">
+              <legend>Select a room</legend>
+              {matches.map(option => (
+                <label key={option.id} className="room-card">
+                  <input type="radio" name="room" value={option.id} checked={room?.id === option.id}
+                    onChange={() => setRoomId(option.id)} />
+                  <span>
+                    <strong>{option.name}</strong>
+                    <small>{option.capacity} seats · {option.equipment.join(', ')}</small>
+                  </span>
+                  {option.blocked && <span className="blocked">Blocked</span>}
+                </label>
+              ))}
+            </fieldset>
+          )}
+        </section>
+
+        <section className="panel booking">
+          <h2>Check a time</h2>
+          <p className="room-name">{room?.name ?? 'No room selected'}</p>
+          <div className="times">
+            <label className="field">Current time<input type="time" value={now} onChange={event => setNow(event.target.value)} /></label>
+            <label className="field">Start<input type="time" value={start} onChange={event => setStart(event.target.value)} /></label>
+            <label className="field">End<input type="time" value={end} disabled={endOfDay} onChange={event => setEnd(event.target.value)} /></label>
+          </div>
+          <label className="inline"><input type="checkbox" checked={endOfDay}
+            onChange={event => setEndOfDay(event.target.checked)} /> Ends at 24:00</label>
+          <button type="button" disabled={!room} onClick={() => setChecked(true)}>Check availability</button>
+          {checked && room && (
+            <p className={available ? 'verdict success' : 'verdict'} role="status" data-result>
+              {complete ? (available ? 'Available' : 'Unavailable') : 'Fill in the current time, start and end.'}
+            </p>
+          )}
+          {room && (
+            <div className="bookings">
+              <h3>Existing bookings</h3>
+              {room.bookings.length ? (
+                <ul>{room.bookings.map(booking => <li key={booking.start}>{formatTime(booking.start)}–{formatTime(booking.end)}</li>)}</ul>
+              ) : <p>No bookings</p>}
+            </div>
+          )}
+        </section>
       </div>
-      <button onClick={check}>Check availability</button>
-      {error && <p className="error">{error}</p>}
-      {result !== null && (
-        <p className={`result ${result ? 'available' : 'unavailable'}`}>{result ? 'Available' : 'Unavailable'}</p>
-      )}
-      <h2>Existing bookings</h2>
-      <ul>{room.bookings.length ? room.bookings.map((b, i) => <li key={i}>{fmt(b.start)}–{fmt(b.end)}</li>) : <li>none</li>}</ul>
     </main>
   );
 }
