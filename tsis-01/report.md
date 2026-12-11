@@ -92,7 +92,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | CP1 Requirements | 2026-12-11 | 1ffdfc1 | — | Defined scope and privacy |
 | CP2 Design | 2026-12-11 | 805f751 | — | Designed navigation, layouts and UML |
 | CP3 Prototype | 2026-12-11 | 25f95cb | — | Pushed first static site |
-| CP4 Quality | 2026-12-11 | See branch commit | — | Verified locale, form, layout and keyboard; incorporated agent review |
+| CP4 Quality | 2026-12-11 | 4621607 | — | Verified locale, form, layout and keyboard; incorporated agent review |
 | CP5 Launch | — | — | — | Planned |
 
 ## 3. Task 2 — content, privacy and ethics
@@ -334,7 +334,15 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 
 | Check | Why it stays |
 | --- | --- |
-| Pending checker run | Results will be recorded from the actual run. |
+| E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
+| E2 | evidence/lang-<code>.png for three languages (found none) |
+| A1 | 1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring |
+| L1 | section 1 needs: assistant, the plan must be free, and say so |
+| L4 | section 2.5: the date, the commit hash and what changed for CP5 |
+| L7 | section 5.1: the exact initial prompt (30+ words) |
+| L10 | section 7.2: no test in: deployed-site |
+| L14 | section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
+| L15 | section 10: 17 words, the task asks for 400-600 |
 
 ## 10. Reflection
 
