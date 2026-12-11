@@ -18,6 +18,7 @@ export const CLOSE_MIN = 1320;
 // AC6: canBook only answers the question; it never changes the bookings array.
 export function canBook(bookings: readonly Booking[], request: Booking): boolean {
   if (!Number.isFinite(request.start) || !Number.isFinite(request.end)) return false;
+  if (request.room.trim().length === 0) return false;
   if (request.start >= request.end) return false;
   if (request.start < OPEN_MIN || request.end > CLOSE_MIN) return false;
   for (const b of bookings) {
