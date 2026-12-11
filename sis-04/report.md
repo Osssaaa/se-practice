@@ -6,80 +6,72 @@
 
 ## 1. Setup and starting point
 
-<!-- Model: the exact model with its version, as the tool shows it ("ChatGPT" is a tool, not a
-     model). If the tool does not show it, write: not displayed
-     Starting point: week-08 | week-07 | sis-03 | starter   (README section 3)
-     Baseline commit: the commit that brings your starting point into sis-04/app/ UNCHANGED —
-     git rev-parse --short HEAD right after that commit. It is your "initial version". -->
-
 | Item | Value |
 | --- | --- |
-| Assistant (tool) | (write here) |
-| Assistant model | (write here) |
-| Starting point | (write here) |
-| Baseline commit | (write here) |
-| Language (ts or js) | (write here) |
-| Vitest version | (write here) |
-| Where I ran the tests | (write here) |
+| Assistant (tool) | OpenAI Codex |
+| Assistant model | not displayed |
+| Starting point | starter |
+| Baseline commit | 2996159 |
+| Language (ts or js) | ts |
+| Vitest version | 3.2.7 |
+| Where I ran the tests | Codex Cloud Linux terminal |
 
 ### 1.1 Baseline run
 
-<!-- Before you change anything: run the tests of your starting point inside app/ and paste the
-     REAL output. No tests yet (starter, sis-03)? Paste the run anyway: Vitest prints
-     "No test files found". That is your honest "original" number, 0/0. -->
-
 ```text
-(paste here)
+
+ RUN  v3.2.7 /workspace/se-practice/sis-04/app
+
+No test files found, exiting with code 1
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/dist/**, **/cypress/**, **/.{idea,git,cache,output,temp}/**, **/{karma,rollup,webpack,vite,vitest,jest,ava,babel,nyc,cypress,tsup,build,eslint,prettier}.config.*
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 ```
 
 ## 2. Context for the assistant
 
 ### 2.1 Repository map
 
-<!-- The concise map you gave the assistant: the files that matter and one line each on what
-     they do. A tree is fine:  src/App.tsx — the page, holds the rooms and the form … -->
-
 ```text
-(paste here)
+app/src/App.tsx — fixture rooms, time form, decision rules and result rendering
+app/src/main.tsx — React entry point
+app/src/index.css — form, layout and feedback styles
+app/package.json — React and Vite toolchain, test and build commands
 ```
 
 ### 2.2 The context message as sent
 
-<!-- The whole first message of your analysis chat: the map, AC1–AC6, F1–F5 and the constraints
-     (no login, payments, live APIs or database; fictional data only). Unedited. -->
-
 ```text
-(paste here)
+SIS 04 planning review. Read only and do not edit. Context: app/src/App.tsx starter owns two room records, literal blocked override, saved result, time inputs, rendering and inline interval checks. package.json has React, Vite and Vitest. Preserve AC1 valid future interval, AC2 at most 120 minutes, AC3 blocked denied, AC4 strict overlap with touching accepted, AC5 immutable bookings, AC6 readable responsive feedback. Add F1 minimum capacity, F2 all selected equipment, F3 blocked never available, F4 empty state, F5 refresh on room switch using selected room bookings. No login, payment, APIs or database. Contract uses rooms.ts, filter.ts and booking.ts with canBook/checkRoom. Return three distinct short exchanges answering: (1) risks and plan, (2) whether to maintain stored result or derive it from current state, (3) explicit test boundaries for equipment and room switching. No fabricated results.
 ```
 
 ## 3. Codebase analysis (Task 1)
 
 ### 3.1 Maintainability risks
 
-<!-- At least three, found in YOUR starting code. "Where" names a file or a function(),
-     e.g. src/App.tsx, check(). Evidence is what you saw, not what the assistant said.
-     Priority: High / Medium / Low. -->
-
-| # | Risk | Where (file / function) | Evidence | Priority |
+| # | Risk | Where | Evidence | Priority |
 | --- | --- | --- | --- | --- |
-| 1 | (write here) | (write here) | (write here) | High / Medium / Low |
-| 2 | (write here) | (write here) | (write here) | High / Medium / Low |
-| 3 | (write here) | (write here) | (write here) | High / Medium / Low |
+| 1 | The answer can outlive the selected room | src/App.tsx | The select calls setRoomId only. check() is the only updater of result. | High |
+| 2 | Blocked status is detached from room records | src/App.tsx | useState(false) owns the override even though both records have a blocked field. | High |
+| 3 | Validation cannot be tested separately from the form | src/App.tsx, check() | Ordering, duration, overlap and state updates live in one event handler. | Medium |
 
 ### 3.2 Improvement plan — before editing
 
-<!-- Numbered, in the order you will do it, smallest safe step first. Written BEFORE you change
-     code: the commit that adds this section comes before the commit that changes app/src. -->
-
-1. (write here)
-2. (write here)
-3. (write here)
+1. Add regression tests for the existing interval decisions, then move the checks into booking.ts.
+2. Add tests for filter boundaries and room-specific checks, then introduce rooms.ts, filter.ts and checkRoom.
+3. Render matching rooms and derive current feedback from the selected room. Verify the frontend at desktop and phone widths.
 
 ### 3.3 One AI suggestion I rejected or modified
 
-| Suggestion (as the assistant made it) | Decision | Why — with the AC, F-rule, test or file behind it |
+| Suggestion | Decision | Why |
 | --- | --- | --- |
-| (write here) | Rejected / Modified | (write here) |
+| Adopt a fully automatic availability result | Modified | Keep the initial check button for continuity. After the first check, derive availability from current inputs and selection so F5 remains automatic. |
 
 ## 4. Feature extension (Task 2)
 
