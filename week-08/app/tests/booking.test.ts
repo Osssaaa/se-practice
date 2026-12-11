@@ -70,3 +70,19 @@ describe("canBook — Week 07 suite", () => {
     expect(canBook(bookings, req)).toBe(true);
   });
 });
+
+describe("canBook — Week 08 regression tests", () => {
+  it("BUG-A touching endpoints are not a conflict (10:00–11:00 after 09:00–10:00)", () => {
+    // AC4: room A is booked 540–600; a request starting exactly at 600 only touches it.
+    expect(canBook(fixture(), { room: "A", start: 600, end: 660 })).toBe(true);
+  });
+
+  it("BUG-B canBook does not change the bookings array (available request 660–720)", () => {
+    // AC6: 660–720 touches nothing in room A (540–600, 780–840), so BUG-A cannot hide this result.
+    // (A first draft used 720–780, which touches 780–840 and failed for the wrong reason.)
+    const bookings = fixture();
+    const copy = structuredClone(bookings);
+    expect(canBook(bookings, { room: "A", start: 660, end: 720 })).toBe(true);
+    expect(bookings).toEqual(copy);
+  });
+});
