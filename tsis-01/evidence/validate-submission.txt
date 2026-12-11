@@ -8,9 +8,9 @@ PASS   D5   assistant.tool                                                      
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: GPT-6 (exact build not displayed)
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://osa.42web.io/ at e0b7e020f3d6684bf444df80ec136d0181f2f5bf, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
-PASS   D9   checker numbers match a run made now                                        declared 21/5/0, a run now gives 21/5/0
-PASS   D10  checker.commit                                                              checker.commit: e0b7e02
-PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'L1', 'L14', 'L15']
+PASS   D9   checker numbers match a run made now                                        declared 23/3/0, a run now gives 23/3/0
+PASS   D10  checker.commit                                                              checker.commit: b616405
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'L1']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 FAIL   D14  honesty block answered                                                      must be yes or no: free_plans_only

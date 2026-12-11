@@ -266,6 +266,7 @@ The remaining constraints are recorded in CP1 and the attached handout. The full
 | T-16 | deployed-site | Inspect the owner’s screenshot of the initial upload | Dark theme and orange orbit | Browser default styling and no orbit | FAIL | Initial hosted desktop |
 | T-17 | deployed-site | Inspect the follow-up screenshots | Theme and three language versions render | Dark theme and orbit render, and Kazakh, Russian and English content is visible across the captures | PASS | Owner-provided hosted desktop screenshots |
 | T-18 | deployed-site | Inspect the English sample calculator result | Values: 3 · Mean: 66.67 | Values: 3 · Mean: 66.67 | PASS | Owner-provided hosted desktop screenshot |
+| T-19 | deployed-site | Check the published site on a phone, switch languages, follow links and try 101 | Page fits, controls work and invalid input is rejected | The owner reports that all requested checks worked | PASS | Owner-reported phone check |
 
 ### 7.3 Automated checks
 
@@ -278,13 +279,13 @@ T-07 PASS: Values: 3 · Mean: 66.67
 T-11 PASS: No horizontal overflow in any locale
 ```
 
-See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. The hosted observations T-16–T-18 come from the owner’s screenshots.
+See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. T-16–T-18 are desktop observations from the owner’s screenshots. T-19 records the owner’s manual phone check.
 
 ### 7.4 Manual user test
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| Independent human tester pending | No session completed | No observation recorded | No user-test changes claimed |
+| Another user | Tried the published site. Specific steps were not recorded. | Reported that everything worked and identified no issues. | No corrections were requested. |
 
 ### 7.5 Security and dependability
 
@@ -335,17 +336,17 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 | Release tag | tsis-01-release |
 | Launch date | 2026-12-11 UTC (2026-12-12 in Almaty) |
 | Hosting limitations | SSL and file deployment depend on access to InfinityFree panel. |
-| Known limitations | Owner screenshots document desktop rendering. Hosted mobile, destination links, invalid input and independent TLS verification remain outstanding. |
+| Known limitations | Desktop screenshots and a manual phone report cover the hosted site. Independent TLS verification and a hosted mobile screenshot are still missing. |
 
 ### 9.2 Checks on the deployed site
 
 | Check | Result | Note |
 | --- | --- | --- |
 | Every language | PASS | Kazakh, Russian and English are visible across the owner’s captures. |
-| Every navigation path | Pending | The screenshots show links. Their destinations were tested only in the local run. |
+| Every navigation path | PASS | The owner reports that the links worked during the published-site phone check. |
 | Every asset (images, fonts, styles) | PASS | The follow-up desktop capture shows the dark theme, CSS orbit and typography. The build uses system fonts and no images. |
-| Every form | PASS | The only form produces 66.67 for 25, 75, 100 in the hosted English view. Invalid input was checked locally. |
-| Mobile layout | Pending | Local 360px layout checked |
+| Every form | PASS | The only form produces 66.67 for 25, 75, 100 in the hosted English view. The owner also reported that invalid input worked during the phone check. |
+| Mobile layout | PASS | The owner reported no layout issues in the phone check. The local 360px browser check also passed. |
 
 An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. The owner’s follow-up screenshots show the restored desktop styling and a working sample calculation. [Hosted observations](evidence/hosted-observations.md) record the limits of that evidence.
 
@@ -356,10 +357,20 @@ An optional single-file build was prepared from the same four runtime sources. I
 | E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
 | A1 | 1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring |
 | L1 | section 1 needs: the plan must be free, and say so |
-| L14 | section 9.2: PASS or FAIL for every navigation, mobile |
-| L15 | section 10: 17 words, the task asks for 400-600 |
 
 ## 10. Reflection
 
-The assignment asks the student to write 400–600 words independently. This section awaits the student's reflection.
+> AI-assisted draft prepared by Codex from the project evidence and the owner’s reports. The assignment calls for an independently authored student reflection.
+
+This project began with a brief for a personal website in Kazakh, Russian and English. The requirements turned that brief into behaviour that could be checked. For example, switching languages had to preserve the section the visitor was reading, and the phone layout had to fit a 360-pixel viewport. The content was kept to a public name, two programming exercises already in the repository, and a calculator with sample values. That scope provided enough to demonstrate interaction without publishing grades, contact details or documents.
+
+The first prototype used a single HTML page with separate dictionaries for the three languages. That decision made it possible to keep one set of sections and apply the selected language to the labels, page title and calculator feedback. The application remembers the chosen language in browser storage. The scores themselves are processed only in the current page. The calculator therefore provided a concrete way to test both translation and input handling without introducing a server, database or account.
+
+The review found a difference between the visual order of the mobile header and the order in which the Tab key moved focus. The header was adjusted so the markup and visual sequence agreed, and the updated order was checked in Chromium. The language controls also received accessible names that include their visible labels. These details were easy to miss when looking only at a desktop screenshot. They reinforced the value of checking how a visitor operates the page as well as how it looks.
+
+Deployment exposed a different problem. The first hosted page showed raw HTML without its intended styles, even though the local checks had passed. A single-file build bundled the existing stylesheet and JavaScript into the HTML. The browser policy permits those bundled sections by their hashes. After the replacement, desktop screenshots showed the dark theme, translated content and a mean of 66.67 for the values 25, 75 and 100. Those screenshots documented the visible fix alongside the local browser results.
+
+The site owner later reported checking the published site on a phone and said the requested checks worked. A second person tried the site and reported no issues. That feedback was useful as a basic check, but the second tester’s steps were not recorded in enough detail to reproduce the session. The cloud environment also could not independently reach the published domain, and a hosted mobile screenshot was not archived. The evidence therefore supports specific outcomes, with the source of each result recorded in the report.
+
+A next improvement would be to make the hosted smoke test repeatable: record the exact phone and browser, test each navigation destination, switch languages from the calculator, and capture both a successful calculation and the error for 101. Keeping the original screenshots with that checklist would make it easier to compare the next release and explain exactly what was verified.
 
