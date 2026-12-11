@@ -1,0 +1,26 @@
+diff --git a/sis-05/project/README.md b/sis-05/project/README.md
+index b79f0b9..4153f81 100644
+--- a/sis-05/project/README.md
++++ b/sis-05/project/README.md
+@@ -1 +1 @@
+-# Smart Campus booking — Week 07
++# Smart Campus booking
+@@ -3 +3,3 @@
+-`canBook(bookings, request)` decides whether a room can be booked (AC1–AC6 are in `src/booking.ts`).
++`canBook(bookings, request)` checks whether a room is available for an interval
++within opening hours. The request needs finite endpoints and a nonblank room
++identifier. Use Node.js 24 with npm. From this directory:
+@@ -5,2 +7,11 @@
+-    npm install
+-    npm test      # T01–T14
++```sh
++npm ci --cache /workspace/scratch/sis05-npm --no-audit --no-fund
++npm test
++./node_modules/.bin/tsc --noEmit
++npm test -- -t T01
++```
++
++On a machine without `/workspace/scratch`, supply a writable npm cache path
++or use `npm ci` with your default cache. The last command runs a representative
++call through Vitest. This library has no standalone server or distribution build.
++The suite uses only fictional room identifiers and schedules.

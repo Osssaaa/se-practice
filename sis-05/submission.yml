@@ -1,0 +1,42 @@
+schema: 1
+assignment: sis-05
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  group: "16-19"
+  github: Osssaaa
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+project:
+  name: Smart Campus booking
+  language: TypeScript
+  origin: smart-campus
+  baseline_commit: c52d537
+counts:
+  findings: 7
+  risks: 6
+  risks_confirmed: 4
+  exchanges: 3
+decision:
+  pattern: not-warranted
+  level: 2
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+checker:
+  pass: 23
+  fail: 0
+  error: 0
+  commit: fff0b83
+  known_fails: []
+review_findings:
+  - R1 reproduced a non-finite request endpoint accepted by the baseline.
+  - R2 reproduced acceptance of a blank room identifier.
+  - R4 npm audit confirmed six advisory entries on the locked test toolchain.
+honesty:
+  baseline_unchanged: yes
+  review_was_read_only: yes
+  runs_unedited: yes
+  no_secrets_or_personal_data: no
+  ai_usage_disclosed: yes

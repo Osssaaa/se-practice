@@ -1,0 +1,21 @@
+
+> smart-campus-booking@1.0.0 test
+> vitest run -t T01
+
+
+ RUN  v2.1.9 /workspace/se-practice/sis-05/project
+
+ ↓ tests/risk_R1.test.ts (1 test | 1 skipped)
+ ↓ tests/risk_R2.test.ts (1 test | 1 skipped)
+ ✓ tests/booking.test.ts (16 tests | 15 skipped) 2ms
+
+ Test Files  1 passed | 2 skipped (3)
+      Tests  1 passed | 17 skipped (18)
+   Start at  20:18:01
+   Duration  263ms (transform 91ms, setup 0ms, collect 144ms, tests 2ms, environment 0ms, prepare 171ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

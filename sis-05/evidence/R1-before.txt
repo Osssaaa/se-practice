@@ -1,0 +1,63 @@
+
+> smart-campus-booking@1.0.0 test
+> vitest run -t R1
+
+
+ RUN  v2.1.9 /workspace/se-practice/sis-05/project
+
+ ↓ tests/booking.test.ts (16 tests | 16 skipped)
+ ❯ tests/risk_R1.test.ts (1 test | 1 failed) 6ms
+   × R1 rejects a non-finite start or end 5ms
+     → expected true to be false // Object.is equality
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/risk_R1.test.ts > R1 rejects a non-finite start or end
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/risk_R1.test.ts:6:71
+      4| test("R1 rejects a non-finite start or end", () => {
+      5|   for (const invalid of [NaN, Infinity, -Infinity]) {
+      6|     expect.soft(canBook([], { room: "A", start: invalid, end: 660 })).…
+       |                                                                       ^
+      7|     expect.soft(canBook([], { room: "A", start: 600, end: invalid })).…
+      8|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/risk_R1.test.ts > R1 rejects a non-finite start or end
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/risk_R1.test.ts:7:71
+      5|   for (const invalid of [NaN, Infinity, -Infinity]) {
+      6|     expect.soft(canBook([], { room: "A", start: invalid, end: 660 })).…
+      7|     expect.soft(canBook([], { room: "A", start: 600, end: invalid })).…
+       |                                                                       ^
+      8|   }
+      9| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 1 skipped (2)
+      Tests  1 failed | 16 skipped (17)
+   Start at  20:16:13
+   Duration  330ms (transform 96ms, setup 0ms, collect 119ms, tests 6ms, environment 0ms, prepare 150ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
