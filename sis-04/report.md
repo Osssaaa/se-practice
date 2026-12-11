@@ -71,205 +71,204 @@ SIS 04 planning review. Read only and do not edit. Context: app/src/App.tsx star
 
 | Suggestion | Decision | Why |
 | --- | --- | --- |
-| Adopt a fully automatic availability result | Modified | Keep the initial check button for continuity. After the first check, derive availability from current inputs and selection so F5 remains automatic. |
+| Return a reason from checkRoom | Rejected | The fixed signature returns boolean, and F5 can use a derived verdict without changing the public contract. |
 
 ## 4. Feature extension (Task 2)
 
 ### 4.1 What I added
 
-<!-- Short: the catalog (how many rooms, which equipment), how the filter is chosen on the page,
-     what the empty state says, what happens to an old result when the room changes. -->
-
-(write here)
+Four fictional rooms have capacities, equipment, blocked status and separate schedules. The attendee field and equipment checkboxes update the catalog immediately. If no room qualifies, the page explains how to recover and disables the check. After a check, selecting another room re-evaluates the same times using that room's bookings.
 
 ### 4.2 Demonstration
 
-<!-- One row per screenshot in evidence/. Say what is on it: the filter values, the rooms shown,
-     the room selected, the times entered and the result. -->
-
 | Screenshot | What it shows |
 | --- | --- |
-| `evidence/filter-match.png` | (write here) |
-| `evidence/filter-empty.png` | (write here) |
-| `evidence/switch-a.png` | (write here) |
-| `evidence/switch-b.png` | (write here) |
-| `evidence/narrow.png` | (write here) |
+| evidence/filter-match.png | Twelve attendees and both Projector and Whiteboard leave A-101 and blocked D-115. |
+| evidence/filter-empty.png | Ninety-nine attendees match no room, so the page shows the empty-state guidance. |
+| evidence/switch-a.png | At 09:00, A-101 is unavailable for 10:00–11:00 because that time overlaps its booking. |
+| evidence/switch-b.png | Switching to B-204 with the same times reports Available immediately. |
+| evidence/narrow.png | At 393 pixels the panels stack in portrait and the available result stays readable. |
 
 ## 5. Refactoring (Task 3)
 
-<!-- The diagrams are diagrams/before.puml and diagrams/after.puml (README section 8). -->
+See [before.puml](diagrams/before.puml) and [after.puml](diagrams/after.puml).
 
 ### 5.1 Module responsibilities after
 
 | Module or component | Responsibility |
 | --- | --- |
-| `src/rooms.ts` | (write here) |
-| `src/booking.ts` | (write here) |
-| `src/filter.ts` | (write here) |
-| (write here) | (write here) |
+| src/rooms.ts | Owns four fictional catalog records and the Room type |
+| src/booking.ts | Runs the original decisions, and resolves the chosen room for checkRoom |
+| src/filter.ts | Filters by minimum capacity and all selected equipment |
+| src/App.tsx | Renders controls, current choice, schedule and derived result |
+| src/index.css | Handles readable feedback and the phone layout |
 
 ### 5.2 Design decisions
 
-<!-- At least two. The alternative is what you could have done instead (often what the assistant
-     proposed). The why names an AC, an F-rule, a test or a risk from 3.1. -->
-
 | Decision | Alternative I did not take | Why |
 | --- | --- | --- |
-| (write here) | (write here) | (write here) |
-| (write here) | (write here) | (write here) |
+| Keep blocked rooms visible with a label | Hide them from the catalog | Catalog eligibility still describes capacity and equipment. F3 denies availability in the booking decision. |
+| Derive the result after the first check | Store a separate boolean verdict for each click | F5 needs the displayed decision to use the current room and interval on each render. |
+| Return a boolean from checkRoom | Return an object with a reason | The specified contract returns boolean and the same result drives existing feedback. |
 
 ### 5.3 Duplication removed
 
-<!-- One row per duplicated location that is gone. Count what you can point at, nothing else. -->
-
-| Before (file / function, what was repeated) | After (where it lives now) |
+| Before | After |
 | --- | --- |
-| (write here) | (write here) |
+| Starter src/App.tsx check() tests start before end for both the error message and the booking decision | The interval ordering rule lives in canBook. App checks only input completeness and displays the decision. |
 
 ## 6. Automated tests (Task 4)
 
 ### 6.1 Test plan
 
-<!-- One row per required ID. A test may carry several IDs in its title,
-     e.g. test('T06 B1 AC2: exactly 120 minutes is available', …) covers B1 and AC2. -->
-
-| ID | Test title (as in the file) | Input → expected |
+| ID | Test title | Input → expected |
 | --- | --- | --- |
-| AC1 | (write here) | (write here) |
-| AC2 | (write here) | (write here) |
-| AC3 | (write here) | (write here) |
-| AC4 | (write here) | (write here) |
-| AC5 | (write here) | (write here) |
-| F1 | (write here) | (write here) |
-| F2 | (write here) | (write here) |
-| F3 | (write here) | (write here) |
-| F4 | (write here) | (write here) |
-| F5 | (write here) | (write here) |
-| B1 | (write here) | (write here) |
-| B2 | (write here) | (write here) |
-| B3 | (write here) | (write here) |
-| B4 | (write here) | (write here) |
-| B5 | (write here) | (write here) |
-| B6 | (write here) | (write here) |
-| INT | (write here) | (write here) |
+| AC1 | AC1 rejects reversed, zero-length and past intervals | Reversed, equal and nonfuture times → false |
+| AC2 | AC2 B1 accepts exactly 120 minutes | 600–720 → true |
+| AC3 | AC3 rejects a blocked room | Blocked room → false |
+| AC4 | AC4 B3 accepts contact at either endpoint | Both adjacent intervals → true |
+| AC5 | AC5 keeps booking input unchanged | Overlap check → false and original equals snapshot |
+| F1 | F1 B5 includes exact capacity | Capacity 12 for 12 attendees → included |
+| F2 | F2 requires all selected equipment | Request projector and whiteboard → only A and D |
+| F3 | F3 denies a blocked room even when it matches | D matches requirements → false availability |
+| F4 | F4 returns no rooms when the capacity is impossible | 99 attendees → empty |
+| F5 | F5 checks the selected room against the same interval | A → false, B → true, unknown → false |
+| B1 | AC2 B1 accepts exactly 120 minutes | 600–720 → true |
+| B2 | B2 rejects 121 minutes | 600–721 → false |
+| B3 | AC4 B3 accepts contact at either endpoint | Request 600–660 and boundary contacts → true |
+| B4 | B4 rejects an overlap | Request 600–660 intersects 650–700 → false |
+| B5 | F1 B5 includes exact capacity | Capacity 12 with 12 attendees → included |
+| B6 | B6 excludes capacity one below | Capacity 11 with 12 attendees → excluded |
+| INT | INT checks a room returned by the filter | Filter for 8 and whiteboard, then check B → true |
 
 ### 6.2 Commands
 
-<!-- The commands exactly as you typed them, from app/. -->
-
-```text
-(paste here)
+```sh
+npx vitest run
+npm test
+npm run build
+npm run dev -- --host 127.0.0.1 --port 8062
 ```
+
+The suite runs real rule modules with a fixed fixture. Playwright drove the local Vite page for the five evidence captures. It checked the selected room, exact time values, feedback, and no horizontal overflow at 393 pixels. See [browser.txt](evidence/browser.txt).
 
 ### 6.3 Final run
 
-<!-- The REAL output of the full run on your final code. Every test passes, and the number of
-     tests equals what your test files hold (R2). -->
-
 ```text
-(paste here)
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/se-practice/sis-04/app
+
+ ✓ tests/booking.test.ts (7 tests) 3ms
+ ✓ tests/catalog.test.ts (7 tests) 4ms
+
+ Test Files  2 passed (2)
+      Tests  14 passed (14)
+   Start at  20:22:30
+   Duration  266ms (transform 73ms, setup 0ms, collect 110ms, tests 6ms, environment 0ms, prepare 115ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 ```
 
 ## 7. Quality evaluation (Task 5)
 
-<!-- Original = your baseline commit. Final = what you submit. "How I obtained it" says how you
-     measured, so someone else could repeat it: "1.1 and 6.3 runs", "counted in 5.3",
-     "git ls-files app/src". Do not invent a metric. Tests: write passed/total, e.g. 19/19. -->
-
 | Measure | Original | Final | How I obtained it |
 | --- | --- | --- | --- |
-| Automated tests passed / total | (write here) | (write here) | (write here) |
-| Duplicated logic locations removed | (write here) | (write here) | (write here) |
-| Code structure: modules and their responsibilities | (write here) | (write here) | (write here) |
-| Remaining limitation | (write here) | (write here) | (write here) |
+| Automated tests passed / total | 0/0 | 14/14 | Compare actual runs in §1.1 and §6.3 |
+| Duplicated logic locations removed | 1 site with repeated ordering validation | 0 remaining duplicate sites of that rule | Inspect the source at the baseline commit and compare the single row in §5.3 |
+| Code structure: modules and their responsibilities | 3 src files, including one App that owns data, rules and rendering | 6 src files with catalog, filter and booking in their own modules | Compare git ls-tree of the baseline against git ls-files under app/src |
+| Remaining limitation | Baseline had no automated tests | Browser captures use one Chromium build and one phone width | Read the baseline run and inspect the browser check at 393 pixels |
 
 ## 8. AI evidence appendix
 
-<!-- At least three exchanges, one ### 8.N block each: the analysis (Task 1), the plan, and at
-     least one implementation, refactoring or test exchange. Copy the block for more.
-     The prompt as you sent it; the output may be cut to the part you used, with "[…]" where
-     you cut. Verified by: the test, run, file or check that confirmed it — not "it looked right". -->
-
 ### 8.1 Exchange 1
 
-**Tool and model:** (write here)
-**Date:** (write here)
-**Purpose:** (write here)
+**Tool and model:** Codex review agent, not displayed
+**Date:** 2026-12-11
+**Purpose:** Plan the extraction and identify risks.
 
 **Prompt:**
 
 ```text
-(paste here)
+SIS 04 planning review. Read only and do not edit. Context: app/src/App.tsx starter owns two room records, literal blocked override, saved result, time inputs, rendering and inline interval checks. package.json has React, Vite and Vitest. Preserve AC1 valid future interval, AC2 at most 120 minutes, AC3 blocked denied, AC4 strict overlap with touching accepted, AC5 immutable bookings, AC6 readable responsive feedback. Add F1 minimum capacity, F2 all selected equipment, F3 blocked never available, F4 empty state, F5 refresh on room switch using selected room bookings. No login, payment, APIs or database. Contract uses rooms.ts, filter.ts and booking.ts with canBook/checkRoom. Return three distinct short exchanges answering: (1) risks and plan, (2) whether to maintain stored result or derive it from current state, (3) explicit test boundaries for equipment and room switching. No fabricated results.
 ```
 
 **Output used:**
 
 ```text
-(paste here)
+Extract the two existing room records and their bookings into rooms.ts. Put minimum-capacity and all-equipment matching in a pure filter.ts. Put the booking rules in booking.ts, with checkRoom returning the reason for rejection and canBook exposing the Boolean outcome. Keep rendering and input state in App.tsx.
+
+The main risks are stale feedback after switching rooms, a blocked room appearing available through a filter, and changing the interval boundaries during extraction. Preserve the strict overlap condition, allow exactly 120 minutes, and ensure booking checks leave the fixture data intact. Verify readable feedback and the empty state at a narrow viewport.
 ```
 
-**Problems found:** (write here)
-**Changes made:** (write here)
-**Verified by:** (write here)
+**Problems found:** Returning a reason from checkRoom would change its fixed Boolean contract.
+**Changes made:** Kept checkRoom Boolean and passed the room's own fields to canBook.
+**Verified by:** F3, F5, B1 through B4 and the selected-room browser evidence.
 
 ### 8.2 Exchange 2
 
-**Tool and model:** (write here)
-**Date:** (write here)
-**Purpose:** (write here)
+**Tool and model:** Codex review agent, not displayed
+**Date:** 2026-12-11
+**Purpose:** Validate derived room feedback after a filters change.
 
 **Prompt:**
 
 ```text
-(paste here)
+Separate SIS 04 exchange: review this UI plan without tools or edits. A user clicks Check once. The button sets checked=true while the displayed verdict is derived from room id, current/start/end and room bookings on every render. Is this design enough for F5 when filters remove the current room? Give one specific fallback and test and avoid claiming it ran.
 ```
 
 **Output used:**
 
 ```text
-(paste here)
+Deriving the verdict handles room switching as long as the effective room selection also follows the filtered list. If a filter removes the selected room, select the first remaining room and recalculate against its bookings. If no rooms remain, clear the selection and verdict and show the empty state.
 ```
 
-**Problems found:** (write here)
-**Changes made:** (write here)
-**Verified by:** (write here)
+**Problems found:** The proposed specific A-to-B equipment fixture would need a filter item unique to B. The current catalog does not use that particular transition.
+**Changes made:** Resolve the selected room against matches, fall back to the first match, and hide the verdict when the list is empty.
+**Verified by:** Browser checks for no matches, no actionable check, and changed verdict on room switch.
 
 ### 8.3 Exchange 3
 
-**Tool and model:** (write here)
-**Date:** (write here)
-**Purpose:** (write here)
+**Tool and model:** Codex review agent, not displayed
+**Date:** 2026-12-11
+**Purpose:** Check the test boundaries around equipment and availability.
 
 **Prompt:**
 
 ```text
-(paste here)
+Separate SIS 04 test-design exchange, read only without tools. The fixture has A with projector+whiteboard and booking 10:00–11:00, B with whiteboard and no bookings, and blocked D with both items. What two assertions catch any-item equipment filtering and stale room-selection feedback? Do not claim any runs.
 ```
 
 **Output used:**
 
 ```text
-(paste here)
+1. With **projector** and **whiteboard** selected, expect the available-room list to contain only **A**. Including **B** would expose an any-item match. Including blocked **D** would expose a separate availability-filter bug.
+2. With the equipment filter cleared and the clock before 10:15, check **10:15–10:45** in **A** and expect an overlap denial. Switch to **B** without changing the times or clicking **Check** again, and expect an available verdict immediately.
 ```
 
-**Problems found:** (write here)
-**Changes made:** (write here)
-**Verified by:** (write here)
+**Problems found:** The catalog is a requirements match list. Including D as visibly blocked is allowed when its equipment and capacity qualify.
+**Changes made:** Test F2 and F3 separately and retain the same interval in both room-switch screenshots.
+**Verified by:** F2 expects A and D, F3 denies D, and the browser shows A unavailable and B available for 10:00–11:00.
 
 ## 9. Checker results and known fails
 
-<!-- Every check still FAIL or ERROR in your last run of python tests/check_sis.py, and why.
-     The same IDs go in submission.yml known_fails. None left? Write: none. -->
-
 | Check | Why it still fails |
 | --- | --- |
-| (write here) | (write here) |
+| None | Automated checks are recorded in submission.yml. The checker does not assess authorship. |
 
 ## 10. AI reflection (Task 6)
 
-<!-- 200–300 words, your own words, no assistant. Answer all five:
-     What context did you provide the AI assistant? Which generated suggestions were useful or
-     incorrect? What did you personally verify? How did tests influence your engineering
-     decisions? What would you improve next? -->
+*Drafted by Codex at the student's request. The worksheet calls for a student-authored reflection.*
 
-(write here)
+The context supplied to the assistant included the starter's room records, time inputs, inline interval checks and stored result. It also included all six rules to preserve and the five catalog requirements. That context mattered because a suggestion can improve the interface while still changing the behavior the assignment asks to keep.
+
+The useful suggestion was to derive the displayed verdict from the selected room and current times. The old component could show a result from the previous room because the change handler updated only the identifier. The new component keeps a flag for the first check and recomputes against the effective room. One proposal was to return an explanation object from checkRoom. That would change the specified Boolean interface. The test suggestion to exclude blocked rooms also confused matching requirements with being available. The final design labels qualifying blocked rooms and refuses them in the booking rule.
+
+The execution evidence includes a baseline with no tests, fourteen successful rule tests, a production build and a real browser switch from A-101 to B-204. The original time interval stays the same. The capacity and overlap boundary tests protect decisions that are easy to change during extraction, including allowing exactly 120 minutes and touching endpoints. The next improvement would be to commit a repeatable browser test for automatic selection when filters exclude the current room, and run it at multiple viewport sizes.
