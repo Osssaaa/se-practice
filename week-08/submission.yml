@@ -1,55 +1,57 @@
-# Practice #08 — Fix and Improve a Buggy Codebase
+# week-08/submission.yml — declaration for Practice #08.
+# Facts only; explanations are in lab-report.md.
+
+schema: 1
+week: "08"
+
 student:
-  name: Nurtaev Ospanali
-  id: 24B031938
-branch: week-08
-folder: week-08
-pr_title: "Week 08 - Fix and Improve a Buggy Codebase"
-pr_url: ""            # paste the PR link after opening it
-ai_level: D
-ai_usage_file: AI_USAGE.md
+  name: Ospanali Nurtayev
+  student_id: 24B031938
+  github: Osssaaa
 
-reproduction:
-  baseline: {passed: 14, failed: 0, total: 14, log: evidence/run-1-baseline.txt}
-  buggy_pasted: {passed: 13, failed: 1, total: 14, failing: [T14], log: evidence/run-2-buggy.txt}
-  regression_red: {passed: 13, failed: 3, total: 16, failing: [T14, BUG-A, BUG-B], log: evidence/run-3-regression-red.txt}
-  regression_tests_commit: a499df2
-
-bugs:
-  BUG-A:
-    description: touching endpoints treated as a conflict (AC4)
-    test: "BUG-A touching endpoints are not a conflict (10:00–11:00 after 09:00–10:00)"
-    fix_commit: bf79672
-    lines_changed: 1
-  BUG-B:
-    description: canBook appends the request to the caller's bookings array (AC6)
-    test: "BUG-B canBook does not change the bookings array (available request 660–720)"
-    fix_commit: c31048b
-    lines_changed: 1
-
-final:
-  passed: 16
-  failed: 0
-  total: 16
-  log: evidence/run-5-final.txt
-  canbook_lines_changed_vs_provided: 2
+assistant:
+  tool: Claude
+  model: Claude Opus 5.5
 
 skill:
-  file: skills/bug-detector/SKILL.md
-  zip: bug-detector.zip
-  zip_identical_to_committed: true
-  installed: false
-  simulation_declared: true
-  install_screenshot: null
+  installed: no
+  simulation_declared: yes
+  zip_identical: yes
+
+reproduction:
+  baseline_pass: 14
+  buggy_pass: 13
+  buggy_fail: 1
+  regression_red_fail: 3
+  failing_tests_commit: de16e94
+
+repair:
+  bug_a_commit: 78a54fe
+  bug_b_commit: 379e9f5
+  canbook_lines_changed: 2
+  final_pass: 16
+  final_fail: 0
 
 comparison:
-  input_without_skill: chats/input-without-skill.md
-  input_with_skill: chats/input-with-skill.md
   input_similarity: 0.98
-  output_without_skill: chats/output-without-skill.md
-  output_with_skill: chats/output-with-skill.md
+  same_input_both_chats: yes
+  both_questions_as_written: yes
 
-checks:
-  self_check: {script: tools/self_check.py, passed: 47, total: 47}
-  check_debugging: NOT_RUN   # official script from Week_08.zip not available; run it and update
-  validate_submission: NOT_RUN
+checker:   # official tests/check_debugging.py NOT RUN yet (Week_08.zip not available) — replace with its real numbers
+  pass: 0
+  fail: 0
+  error: 0
+  commit: 379e9f5
+
+self_check:
+  pass: 47
+  fail: 0
+
+review_findings:
+  - The Week 07 suite missed BUG-A entirely; no test asked for a slot touching an existing booking.
+  - The first BUG-B test (720-780) failed for the wrong reason because it touches 780-840, so BUG-A refused it before the push; moved to 660-720.
+  - The with-skill chat's hypothesis that passing tests share one array was refuted against the code (fresh fixture per test, shuffled run green).
+
+honesty:
+  can_explain_everything_submitted: yes
+  ai_usage_disclosed: yes

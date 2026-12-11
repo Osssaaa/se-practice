@@ -1,6 +1,6 @@
 # Practice #08 — Fix and Improve a Buggy Codebase
 
-**Student:** Nurtaev Ospanali · 24B031938 · **Branch / folder:** `week-08` · **AI level:** D (see `AI_USAGE.md`)
+**Student:** Ospanali Nurtayev · 24B031938 · **Branch / folder:** `week-08` · **AI level:** D (see `AI_USAGE.md`)
 
 > **Read this first: how this lab was made.** Claude did all the setup, tests, patches, chat runs and the first draft of this report. `AI_USAGE.md` says so in full. The course templates (`Week_08.zip`) and my real Week 07 project were not available in the session where this was built, so the Week 07 app and suite (T01–T14) and the "provided" buggy `canBook` in `buggy/booking.ts` are a **reconstruction**. They were written to match the handout: BUG-A is touching endpoints counted as a conflict, BUG-B is the function changing the original array. If the official `buggy/booking.ts` differs, this lab has to be re-run against it. The official `tests/check_debugging.py` was not available, so I did not run it (see §10).
 
@@ -35,14 +35,14 @@ Fixture used by the tests: room A is booked 540–600 and 780–840, room B is b
 ![baseline](evidence/run-1-baseline.png)
 
 ### 2.2 After pasting the provided `canBook`, unchanged
-**13 passed, 1 failed (T14).** Raw output: `evidence/run-2-buggy.txt`. Commit `64e3dde`.
+**13 passed, 1 failed (T14).** Raw output: `evidence/run-2-buggy.txt`. Commit `742a082`.
 
 ![buggy](evidence/run-2-buggy.png)
 
 The Week 07 suite caught **only one symptom**. BUG-A does not show at all, because no Week 07 test asks for a slot that touches an existing booking. BUG-B shows only indirectly, through T14.
 
 ### 2.3 Regression tests: both fail on the buggy code
-I added two tests, BUG-A and BUG-B, in commit `a499df2`, without touching `canBook`:
+I added two tests, BUG-A and BUG-B, in commit `de16e94`, without touching `canBook`:
 
 ```ts
 it("BUG-A touching endpoints are not a conflict (10:00–11:00 after 09:00–10:00)", () => {
@@ -97,12 +97,12 @@ Summary: the same two defects, D1 (`<=`, AC4, BUG-A) and D2 (`push`, AC6, BUG-B 
 
 ## 7. Comparison — each claim judged against the code
 
-How each claim was checked: I re-ran the claim as a test against the buggy commit `a499df2` or the fixed code, or traced the code by hand. The probe tests are listed in the "How checked" column; they were run once and are not committed.
+How each claim was checked: I re-ran the claim as a test against the buggy commit `de16e94` or the fixed code, or traced the code by hand. The probe tests are listed in the "How checked" column; they were run once and are not committed.
 
 | # | Claim | Chat | Verdict vs code | How checked |
 |---|---|---|---|---|
 | 1 | Two defects cause all 3 failures | both | ✅ correct | After both fixes: 16/16 |
-| 2 | `<=` makes touching a conflict (AC4) | both | ✅ correct | BUG-A red → green after only `<=`→`<` (`bf79672`) |
+| 2 | `<=` makes touching a conflict (AC4) | both | ✅ correct | BUG-A red → green after only `<=`→`<` (`78a54fe`) |
 | 3 | `push` mutates input (AC6), causes BUG-B **and** T14 | both | ✅ correct | After fix A, T14 and BUG-B are still red (`run-4-after-fix-A.txt`), then green after removing `push` |
 | 4 | Fixing D1 alone does **not** fix T14 | with skill | ✅ correct | `run-4-after-fix-A.txt`: T14 is still × |
 | 5 | Buggy code also refuses 480–540 (touching before) | without | ✅ correct | Probe on buggy code: returns `false` |
@@ -122,9 +122,9 @@ How each claim was checked: I re-ran the claim as a test against the buggy commi
 
 ## 8. Repair
 
-One minimal change per bug, each in its own commit, each **after** its failing test (`a499df2`).
+One minimal change per bug, each in its own commit, each **after** its failing test (`de16e94`).
 
-**BUG-A**, commit `bf79672`:
+**BUG-A**, commit `78a54fe`:
 ```diff
 -    if (request.start <= b.end && b.start <= request.end) return false;
 +    if (request.start < b.end && b.start < request.end) return false;
@@ -133,7 +133,7 @@ Run: BUG-A ✓; T14 × and BUG-B × remain, as expected (`evidence/run-4-after-f
 
 ![after A](evidence/run-4-after-fix-A.png)
 
-**BUG-B**, commit `c31048b`:
+**BUG-B**, commit `379e9f5`:
 ```diff
 -  (bookings as Booking[]).push(request);
 ```

@@ -1,6 +1,6 @@
 # AI usage — Practice #08 (Level D)
 
-**Student:** Nurtaev Ospanali · 24B031938
+**Student:** Ospanali Nurtayev · 24B031938
 
 | Tool | Model | Used for |
 |---|---|---|

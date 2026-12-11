@@ -3,9 +3,9 @@ Week 08: I reproduced the two seeded bugs in `canBook` with failing tests, diagn
 
 ## Changes
 - `week-07/app` → `week-08/app` (`git mv`). Pasted the provided buggy `canBook` unchanged.
-- Added regression tests **BUG-A** (touching endpoints, AC4) and **BUG-B** (input array changed, AC6). Both fail on the buggy code (`a499df2`).
-- **Fix BUG-A** (`bf79672`): `<=` → `<` in the overlap check.
-- **Fix BUG-B** (`c31048b`): removed `(bookings as Booking[]).push(request)`.
+- Added regression tests **BUG-A** (touching endpoints, AC4) and **BUG-B** (input array changed, AC6). Both fail on the buggy code (`de16e94`).
+- **Fix BUG-A** (`78a54fe`): `<=` → `<` in the overlap check.
+- **Fix BUG-B** (`379e9f5`): removed `(bookings as Booking[]).push(request)`.
 - Added `skills/bug-detector/SKILL.md` and `bug-detector.zip`, the two chat transcripts, evidence, `lab-report.md`, `AI_USAGE.md` and `submission.yml`.
 
 ## How to test
