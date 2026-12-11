@@ -1,0 +1,11 @@
+@startuml
+[HTML landmarks and links] as Page
+[CSS responsive layout] as Styles
+[Page controller] as Controller
+[Locale dictionary] as Strings
+[Sample calculator] as Calculator
+Page --> Styles
+Page --> Controller
+Controller --> Strings
+Controller --> Calculator
+@enduml

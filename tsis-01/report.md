@@ -82,7 +82,7 @@ A personal field notebook for GitHub user Osssaaa. Classmates and reviewers can 
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | See branch history | — | Defined scope and privacy |
+| CP1 Requirements | 2026-12-11 | 1ffdfc1 | — | Defined scope and privacy |
 | CP2 Design | — | — | — | Planned |
 | CP3 Prototype | — | — | — | Planned |
 | CP4 Quality | — | — | — | Planned |
@@ -129,49 +129,46 @@ The public repository link provides an entry point to the GitHub account. The we
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+/
+├── #main — profile notebook
+├── #work — grade summary and room booking
+├── #lab — synthetic scoring demo
+└── footer — repository
 ```
 
-| Wireframe | File in `design/` |
+| Wireframe | File in design/ |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | [wireframe-desktop.puml](design/wireframe-desktop.puml) |
+| Mobile | [wireframe-mobile.puml](design/wireframe-mobile.puml) |
 
 ### 4.2 Diagrams
 
-| Diagram | Kind | File in `design/` |
+| Diagram | Kind | File in design/ |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | sequence | [language-sequence.puml](design/language-sequence.puml) |
+| Structure | component | [components.puml](design/components.puml) |
 
 ### 4.3 Architecture
 
-| | |
+| Area | Design |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | One static document with semantic landmarks and two work entries |
+| Navigation | Anchor links and stable IDs |
+| Language switching | One keyed dictionary drives visible labels, responses and metadata |
+| Storage | Store only the selected locale in browser storage, with an in-memory fallback |
 
 ### 4.4 Design decisions
 
-At least two.
-
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | One document with same-section locale updates | Separate localized pages | Less markup duplication, requires JS for language changes |
+| 2 | Client-side sample calculator | Remote form endpoint | No data transmission and simple hosting, no server-side processing |
 
 ### 4.5 Reused components
 
-A template, a CSS framework, an icon set, a font, a library. Write `none` in the first cell if there
-is none.
-
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
-
----
+| none | Original layout, CSS graphic, system font stack | — |
 
 ## 5. Task 4 — vibe-coded implementation
 
