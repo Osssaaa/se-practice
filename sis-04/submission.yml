@@ -1,0 +1,44 @@
+schema: 1
+assignment: sis-04
+
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  group: "16-19"
+  github: Osssaaa
+
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+
+project:
+  start_from: starter
+  baseline_commit: 2996159
+  language: ts
+  vitest: 3.2.7
+
+counts:
+  rooms: 4
+  tests_original: 0
+  tests_final: 14
+  risks: 3
+  exchanges: 3
+
+checker:
+  pass: 33
+  fail: 0
+  error: 0
+  commit: 1591590
+  known_fails: []
+
+review_findings:
+  - F2 requires both equipment items and excludes partial matches.
+  - F3 keeps a qualifying blocked room visible and refuses its booking.
+  - F5 recalculates the verdict against the new selection at unchanged times.
+  - B1 and B2 confirm the exact 120 minute duration boundary.
+
+honesty:
+  baseline_unchanged: yes
+  runs_unedited: yes
+  no_invented_metrics: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,11 @@
+@startuml
+component "main.tsx" as entry
+component "App.tsx" as app
+entry --> app
+note right of app
+Two inline ROOMS
+Inline booking checks and time parsing
+Independent blocked flag and saved result
+Form and booking list
+end note
+@enduml

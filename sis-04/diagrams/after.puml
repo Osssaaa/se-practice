@@ -1,0 +1,15 @@
+@startuml
+component "App.tsx" as app
+component "rooms.ts" as rooms
+component "booking.ts" as booking
+component "filter.ts" as filter
+app --> rooms : reads catalog
+app --> filter : filterRooms
+app --> booking : checkRoom
+booking ..> rooms : Room type
+rooms ..> booking : Interval type
+filter ..> rooms : Room type
+note right of booking
+checkRoom passes selected data to canBook
+end note
+@enduml
