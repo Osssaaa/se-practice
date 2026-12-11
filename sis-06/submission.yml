@@ -3,8 +3,8 @@ assignment: "sis-06"
 
 student:
   name: Ospanali Nurtayev
-  student_id:
-  group:
+  student_id: "24B031938"
+  group: "16-19"
   github: Osssaaa
 
 assistant:
@@ -31,11 +31,11 @@ decision:
   release: ready-with-conditions
 
 checker:
-  pass: 21
-  fail: 1
+  pass: 22
+  fail: 0
   error: 0
-  commit: 3fef1ce
-  known_fails: [L16]
+  commit: d01e6db
+  known_fails: []
 
 review_findings:
   - Finding 1 was confirmed in code/server.py. R1 rejects an additional field.
