@@ -1,7 +1,7 @@
 TSIS #01 submission.yml - shape only, never quality   (submission.yml)
 
 PASS   D1   schema and assignment                                                       schema 1, assignment tsis-01
-FAIL   D2   student.name and student.group                                              empty: student.group
+PASS   D2   student.name and student.group                                              name and group filled
 FAIL   D3   student.student_id                                                          student.student_id is empty
 PASS   D4   student.github                                                              student.github: Osssaaa
 PASS   D5   assistant.tool                                                              assistant.tool: OpenAI Codex
@@ -9,10 +9,10 @@ PASS   D6   assistant.model is an exact model name or not displayed             
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://osa.42web.io/ at e0b7e020f3d6684bf444df80ec136d0181f2f5bf, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
 PASS   D9   checker numbers match a run made now                                        declared 26/0/0, a run now gives 26/0/0
-PASS   D10  checker.commit                                                              checker.commit: 02f9799
+PASS   D10  checker.commit                                                              checker.commit: 87d750c
 PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: []
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 PASS   D14  honesty block answered                                                      honesty block answered
 ------------------------------------------------------------------------------
-SUMMARY pass=12 fail=2 error=0   (14 checks)
+SUMMARY pass=13 fail=1 error=0   (14 checks)

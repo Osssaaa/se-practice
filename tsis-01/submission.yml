@@ -3,7 +3,7 @@ assignment: "tsis-01"
 student:
   name: "Nurtaev Ospanali"
   student_id: # Omitted from public repository at user's request.
-  group:
+  group: "Monday 16-19"
   github: "Osssaaa"
 assistant:
   tool: "OpenAI Codex"
@@ -27,7 +27,7 @@ checker:
   pass: 26
   fail: 0
   error: 0
-  commit: "02f9799"
+  commit: "87d750c"
   known_fails: []
 review_findings:
   - "T-15: DOM order follows mobile visual order, verified in Chromium"

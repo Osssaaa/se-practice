@@ -1,7 +1,7 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
 **Name:** Nurtaev Ospanali
-**Group:**
+**Group:** Monday 16-19
 **Date:** 2026-12-11
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
