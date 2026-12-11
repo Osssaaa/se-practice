@@ -1,0 +1,128 @@
+[
+  [
+    "T-01",
+    "accessibility",
+    "Tab then Enter from fresh load",
+    "Main receives keyboard focus",
+    "Main receives keyboard focus",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-02",
+    "navigation",
+    "Follow Work anchor",
+    "Work fragment and two entries",
+    "Work fragment and two entries",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-03",
+    "links",
+    "Inspect source destinations",
+    "Three unique HTTPS GitHub links for se-practice",
+    "Three unique HTTPS GitHub links for se-practice",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-04",
+    "language switching",
+    "Select Kazakh within Lab",
+    "Same fragment, kk language and Kazakh title",
+    "Same fragment, kk language and Kazakh title",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-05",
+    "language switching",
+    "Reload Kazakh page",
+    "Kazakh selection survives reload",
+    "Kazakh selection survives reload",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-06",
+    "language switching",
+    "Select Russian",
+    "Russian title, language and form label",
+    "Russian title, language and form label",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-07",
+    "forms",
+    "Submit default sample",
+    "Values: 3 · Mean: 66.67",
+    "Values: 3 · Mean: 66.67",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-08",
+    "error handling",
+    "Submit 101",
+    "English validation error and aria-invalid",
+    "English validation error and aria-invalid",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-09",
+    "accessibility",
+    "Switch language with visible error",
+    "Kazakh error in status element",
+    "Kazakh error in status element",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-10",
+    "forms",
+    "Correct error with boundary values",
+    "Kazakh result 50 and invalid flag cleared",
+    "Kazakh result 50 and invalid flag cleared",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-11",
+    "responsive layout",
+    "Render all locales at 360px",
+    "No horizontal overflow in any locale",
+    "No horizontal overflow in any locale",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-12",
+    "browser compatibility",
+    "Exercise rendering, language and demo in Chromium",
+    "No uncaught exceptions",
+    "No uncaught exceptions",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-13",
+    "maintainability",
+    "Compare locale keys and runtime size",
+    "All translation keys equal and runtime below 100 KB",
+    "All translation keys equal and runtime below 100 KB",
+    "PASS",
+    "Local Chromium"
+  ],
+  [
+    "T-15",
+    "accessibility",
+    "Compare mobile control order with DOM",
+    "Controls follow visual reading order",
+    "Controls follow visual reading order",
+    "PASS",
+    "Local Chromium"
+  ]
+]

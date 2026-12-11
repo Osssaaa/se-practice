@@ -55,6 +55,8 @@ form.addEventListener('submit', event => {
   showResult();
 });
 
-try { applyLocale(localStorage.getItem('field-notes-language')); } catch { /* Keep default language. */ }
+let savedLocale;
+try { savedLocale = localStorage.getItem('field-notes-language'); } catch { /* Preference is optional. */ }
+applyLocale(Object.hasOwn(locales, savedLocale) ? savedLocale : 'en');
 languages.hidden = false;
 form.hidden = false;
