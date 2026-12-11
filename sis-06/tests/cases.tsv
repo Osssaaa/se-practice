@@ -1,0 +1,9 @@
+case	minutes	rate	available	total	status
+normal	60	2.50	yes	150.00	OK
+minimum	1	0.01	yes	0.01	OK
+maximum	480	100.00	yes	48000.00	OK
+out_of_range	481	2.50	yes		INVALID
+fractional_minutes	1.5	2.50	yes		INVALID
+missing_rate	60		yes		INVALID
+repeated	60	2.50	yes	150.00	OK
+unavailable	60	2.50	no		UNAVAILABLE
