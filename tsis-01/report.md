@@ -355,7 +355,6 @@ An optional single-file build was prepared from the same four runtime sources. I
 | Check | Why it stays |
 | --- | --- |
 | E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
-| A1 | 1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring |
 
 ## 10. Reflection
 
