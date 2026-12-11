@@ -6,11 +6,11 @@ FAIL   D3   student.student_id                                                  
 PASS   D4   student.github                                                              student.github: Osssaaa
 PASS   D5   assistant.tool                                                              assistant.tool: OpenAI Codex
 PASS   D6   assistant.model is an exact model name or not displayed                     assistant.model: GPT-6 (exact build not displayed)
-FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.url must be the https:// address; site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026
+FAIL   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  site.final_commit must be a commit hash; site.release_tag is empty; site.launch_date must be YYYY-MM-DD, in November or December 2026
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
-PASS   D9   checker numbers match a run made now                                        declared 17/9/0, a run now gives 17/9/0
-PASS   D10  checker.commit                                                              checker.commit: 4621607
-PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'E2', 'L1', 'L4', 'L7', 'L10', 'L14', 'L15']
+PASS   D9   checker numbers match a run made now                                        declared 20/6/0, a run now gives 20/6/0
+PASS   D10  checker.commit                                                              checker.commit: b5b220a
+PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['A1', 'E1', 'L1', 'L4', 'L14', 'L15']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
 FAIL   D14  honesty block answered                                                      must be yes or no: free_plans_only

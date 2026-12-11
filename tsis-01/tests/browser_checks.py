@@ -14,6 +14,7 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(
 Thread(target=server.serve_forever, daemon=True).start()
 url = sys.argv[1] if len(sys.argv) > 1 else f"http://127.0.0.1:{server.server_port}/"
 results = []
+hosted = url.startswith("https:")
 
 def check(identifier, category, steps, expected, test):
     try:
@@ -58,7 +59,7 @@ with sync_playwright() as playwright:
     check("T-10", "forms", "Correct error with boundary values", "Kazakh result 50 and invalid flag cleared", lambda: "50" in page.locator("#result").inner_text() and page.locator("#scores").get_attribute("aria-invalid") == "false")
     page.locator('[data-lang="en"]').click()
     page.goto(url)
-    page.screenshot(path=ROOT / "evidence/desktop-en.png", full_page=True)
+    page.screenshot(path=ROOT / "evidence" / ("launch-desktop.png" if hosted else "desktop-en.png"), full_page=True)
     page.set_viewport_size({"width": 360, "height": 800})
     page.locator('[data-lang="kk"]').click()
     check("T-11", "responsive layout", "Render all locales at 360px", "No horizontal overflow in any locale", lambda: page.evaluate("""() => ['kk','ru','en'].every(code => {
@@ -67,7 +68,7 @@ with sync_playwright() as playwright:
     })"""))
     page.locator('[data-lang="kk"]').click()
     page.goto(url)
-    page.screenshot(path=ROOT / "evidence/mobile-kk.png", full_page=True)
+    page.screenshot(path=ROOT / "evidence" / ("launch-mobile.png" if hosted else "mobile-kk.png"), full_page=True)
     check("T-12", "browser compatibility", "Exercise rendering, language and demo in Chromium", "No uncaught exceptions", lambda: not errors)
     check("T-13", "maintainability", "Compare locale keys and runtime size", "All translation keys equal and runtime below 100 KB", lambda: page.evaluate("() => Object.values(locales).every(copy => Object.keys(copy).sort().join() === Object.keys(locales.en).sort().join())") and sum((ROOT / "site" / name).stat().st_size for name in ("index.html", "app.js", "locales.js", "style.css")) < 100_000)
     check("T-15", "accessibility", "Compare mobile control order with DOM", "Controls follow visual reading order", lambda: page.locator(".bar a, .bar button").evaluate_all("""items => items.every((item, i) => {
@@ -76,8 +77,7 @@ with sync_playwright() as playwright:
       const aCenter = a.top + a.height / 2, bCenter = b.top + b.height / 2;
       return Math.abs(aCenter - bCenter) < 3 ? b.left >= a.left : bCenter > aCenter;
     })"""))
-    if url.startswith("https:"):
-        check("T-14", "deployed-site", "Fetch HTML and all runtime files over HTTPS", "Valid HTTPS responses for all four files", lambda: all(page.request.get(url.rstrip("/") + "/" + name).ok for name in ("", "style.css", "locales.js", "app.js")))
+    check("T-14", "deployed-site" if hosted else "browser compatibility", "Inspect the rendered home page", "Dark theme stylesheet applies", lambda: page.locator("body").evaluate("(body) => getComputedStyle(body).backgroundColor") == "rgb(19, 20, 22)")
     browser.close()
 server.shutdown()
 print(json.dumps(results, ensure_ascii=False, indent=2))

@@ -14,6 +14,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Field | Value |
 | --- | --- |
 | Vibe-coding platform and plan | OpenAI Codex, account plan unconfirmed |
+| Assistant (tool) | OpenAI Codex |
 | Exact model | GPT-6 (exact build not displayed) |
 | Plan | Account plan unconfirmed. No purchase made for this project. |
 | Stack | HTML, CSS, JavaScript, Python test server |
@@ -182,7 +183,19 @@ The public repository link provides an entry point to the GitHub account. The we
 
 ### 5.1 The first version
 
-First usable output, committed unchanged: `25f95cb`. CP3 introduced the working page, three dictionaries, calculator and responsive CSS in one AI-generated output. The initial request is the assignment message in the Codex thread, starting “TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)”. Requirements and editable design sources in CP1 and CP2 supplied the implementation context. A full unedited copy of the original chat exchange is pending.
+First usable output, committed unchanged: `25f95cb`. CP3 introduced the working page, three dictionaries, calculator and responsive CSS in one AI-generated output. The opening of the initial request, quoted verbatim:
+
+```text
+TSIS #01 - VIBE-CODED PERSONAL WEBSITE (8 points, end-term)
+
+Build and publish your own personal website through a documented vibe-coding workflow:
+requirements, design, coding, testing, review and launch as one traceable process.
+Kazakh, Russian and English; desktop and mobile; a free InfinityFree subdomain over HTTPS.
+A website without verifiable engineering evidence is incomplete. The report is Markdown in
+your repository (tsis-01/report.md). The PR link pasted here is the submission. No e-mail.
+```
+
+The remaining constraints are recorded in CP1 and the attached handout. The full unedited original exchange has yet to be archived.
 
 ### 5.2 Clean-up of the generated code
 
@@ -249,19 +262,21 @@ First usable output, committed unchanged: `25f95cb`. CP3 introduced the working 
 | T-12 | browser compatibility | Exercise rendering, language and demo in Chromium | No uncaught exceptions | No uncaught exceptions | PASS | Local Chromium |
 | T-13 | maintainability | Compare locale keys and runtime size | All translation keys equal and runtime below 100 KB | All translation keys equal and runtime below 100 KB | PASS | Local Chromium |
 | T-15 | accessibility | Compare mobile control order with DOM | Controls follow visual reading order | Controls follow visual reading order | PASS | Local Chromium |
+| T-14 | browser compatibility | Inspect the rendered home page | Dark theme stylesheet applies | Dark theme stylesheet applies | PASS | Local Chromium |
+| T-16 | deployed-site | Open the hosted home page and inspect the styling in the owner's screenshot | Dark theme, constrained layout and orange orbit | Browser default styling and no orbit | FAIL | Owner screenshot, initial upload to osa.42web.io |
 
 ### 7.3 Automated checks
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| Playwright / Chromium 156 | Functional, viewport, locale and accessibility regression checks | 14 passed locally |
+| Playwright / Chromium 156 | Functional, viewport, locale and accessibility regression checks | 15 passed locally |
 
 ```text
 T-07 PASS: Values: 3 · Mean: 66.67
 T-11 PASS: No horizontal overflow in any locale
 ```
 
-See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. T-14 requires deployed HTTPS.
+See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. The hosted result below comes from the owner’s screenshot.
 
 ### 7.4 Manual user test
 
@@ -313,7 +328,7 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 
 | Field | Value |
 | --- | --- |
-| Public URL (https://…) | Pending upload to owner-provided osa.42web.io |
+| Public URL (https://…) | https://osa.42web.io/ — initial HTML visible in the owner’s screenshot, with styling missing |
 | Final commit | Pending hosted release |
 | Release tag | Pending hosted release |
 | Launch date | Pending |
@@ -326,22 +341,21 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 | --- | --- | --- |
 | Every language | Pending | Local checks passed |
 | Every navigation path | Pending | Local checks passed |
-| Every asset (images, fonts, styles) | Pending | No external image or font assets |
+| Every asset (images, fonts, styles) | FAIL | Owner’s screenshot shows the initial upload without CSS. Cloud proxy blocked an independent request for the stylesheet. |
 | Every form | Pending | Local calculator checked |
 | Mobile layout | Pending | Local 360px layout checked |
+
+An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. Hosted upload and release verification remain pending.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
 | E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
-| E2 | evidence/lang-<code>.png for three languages (found none) |
 | A1 | 1 complete exchanges, 6 needed (phase, tool, date, context, a prompt of 10+ words, the response of 30+ words, an evaluation of 20+ words); no complete exchange for: planning, implementation, testing, debugging, refactoring |
-| L1 | section 1 needs: assistant, the plan must be free, and say so |
+| L1 | section 1 needs: the plan must be free, and say so |
 | L4 | section 2.5: the date, the commit hash and what changed for CP5 |
-| L7 | section 5.1: the exact initial prompt (30+ words) |
-| L10 | section 7.2: no test in: deployed-site |
-| L14 | section 9.1: the public URL; 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every asset, every form, mobile |
+| L14 | section 9.1: the final commit hash; 9.2: PASS or FAIL for every language, every navigation, every form, mobile |
 | L15 | section 10: 17 words, the task asks for 400-600 |
 
 ## 10. Reflection

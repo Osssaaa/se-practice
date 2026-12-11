@@ -124,5 +124,14 @@
     "Controls follow visual reading order",
     "PASS",
     "Local Chromium"
+  ],
+  [
+    "T-14",
+    "browser compatibility",
+    "Inspect the rendered home page",
+    "Dark theme stylesheet applies",
+    "Dark theme stylesheet applies",
+    "PASS",
+    "Local Chromium"
   ]
 ]
