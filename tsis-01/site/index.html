@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Osssaaa’s personal notebook of software exercises.">
+<title>Field Notes · Osssaaa</title>
+<link rel="stylesheet" href="style.css">
+<script src="locales.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip" data-copy="skip">Skip to content</a>
+<header class="bar">
+<a class="brand" href="#main"><span aria-hidden="true">◉</span> <span data-copy="brand">Field Notes</span></a>
+<nav aria-label="Sections" data-label="nav"><a href="#work" data-copy="work">Work</a><a href="#lab" data-copy="lab">Score Lab</a></nav>
+<div class="languages" role="group" aria-label="Language" data-label="language" hidden>
+<button type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">ҚАЗ</button>
+<button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+<button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+</div>
+</header>
+<main id="main" tabindex="-1">
+<section class="hero" aria-labelledby="intro">
+<div><p class="handle">Osssaaa</p><h1 id="intro" data-copy="heading">Software in practice.</h1>
+<p class="intro" data-copy="intro">A personal notebook of small software exercises. Explore two projects and try a sample calculation in your browser.</p>
+<a class="pill" href="#work" data-copy="explore">Explore the work ↓</a></div>
+<div class="plate" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div><div class="sphere"></div></div>
+</section>
+<section id="work" class="work" aria-labelledby="work-title">
+<h2 id="work-title" data-copy="workTitle">Workshop index</h2>
+<a class="entry" href="https://github.com/Osssaaa/se-practice/tree/main/week-01"><span>01</span><div><h3 data-copy="grade">Grade summary</h3><p data-copy="gradeDescription">A Python exercise in parsing values and summarising sample scores.</p></div><span aria-hidden="true">↗</span></a>
+<a class="entry" href="https://github.com/Osssaaa/se-practice/tree/main/week-08"><span>08</span><div><h3 data-copy="booking">Room booking</h3><p data-copy="bookingDescription">A TypeScript exercise in time boundaries and regression testing.</p></div><span aria-hidden="true">↗</span></a>
+</section>
+<section id="lab" class="lab" aria-labelledby="lab-title">
+<div><h2 id="lab-title" data-copy="lab">Score Lab</h2><p data-copy="labIntro">Try an average with sample scores only. Values stay in this tab.</p></div>
+<noscript><p>Enable JavaScript to use the calculator and change languages.</p></noscript>
+<form id="calculator" hidden>
+<label for="scores" data-copy="scores">Sample scores (0–100)</label>
+<p id="hint" data-copy="hint">Separate values with commas. Use a dot for decimals.</p>
+<input id="scores" aria-describedby="hint result" maxlength="250" autocomplete="off" value="25, 75, 100">
+<button class="pill" type="submit" data-copy="calculate">Calculate mean</button>
+<p id="result" role="status"></p>
+</form>
+</section>
+</main>
+<footer><span>Osssaaa</span><a href="https://github.com/Osssaaa/se-practice" data-copy="repo">Source repository ↗</a></footer>
+</body>
+</html>
