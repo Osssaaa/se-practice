@@ -8,7 +8,7 @@ PASS   W5   site/: English and two more languages declared                      
 PASS   W6   site/: UTF-8, a page title, an alt text on every image                                UTF-8, a title, every image with alt
 PASS   D1   design/: a use-case or sequence and a component or class diagram, as source           2 diagram source(s): design/components.puml, design/language-sequence.puml
 PASS   D2   design/: desktop and mobile wireframes                                                desktop and mobile wireframes
-FAIL   E1   evidence/: launch screenshots, desktop and mobile                                     no real screenshot evidence/launch-desktop or launch-mobile.png
+PASS   E1   evidence/: launch screenshots, desktop and mobile                                     desktop and mobile launch screenshots
 PASS   E2   evidence/: one screenshot per language                                                screenshots for en, kk, ru
 PASS   A1   ai-evidence.md: 6+ complete exchanges covering the six phases                         6 exchanges, all six phases
 PASS   L1   report 1: platform (free), assistant, model, stack, languages, hosting                setup recorded
@@ -25,8 +25,7 @@ PASS   L11  report 7.3-7.4: automated checks with output; a test with another pe
 PASS   L12  report 7.5: HTTPS, validation, secrets, authentication, failure, backup               six areas reviewed
 PASS   L13  report 8: context, the review prompt, 3 accepted / 1 corrected / 1 rejected           context, review prompt, 3 / 1 / 1
 PASS   L14  report 9.1-9.2: URL over HTTPS, commit, tag, date; checks on the deployed site        https://osa.42web.io/, commit e0b7e02, deployed checks recorded
-PASS   L15  report 10: the reflection, 400-600 words                                              474 words
+PASS   L15  report 10: the reflection, 400-600 words                                              478 words
 ------------------------------------------------------------------------------
-SUMMARY pass=25 fail=1 error=0   (26 checks)
-Every FAIL or ERROR you keep goes in report.md section 9.3 and in submission.yml known_fails.
-One you report and explain costs you nothing extra. One you hide costs the whole criterion.
+SUMMARY pass=26 fail=0 error=0   (26 checks)
+Files and shape are clean. Whether the website and the evidence are right is the defence's question, not this.

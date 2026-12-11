@@ -336,7 +336,7 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 | Release tag | tsis-01-release |
 | Launch date | 2026-12-11 UTC (2026-12-12 in Almaty) |
 | Hosting limitations | SSL and file deployment depend on access to InfinityFree panel. |
-| Known limitations | Desktop and phone screenshots shared in chat cover the hosted site. The image files are not archived in the repository, and the cloud environment could not independently verify TLS. |
+| Known limitations | The archived desktop and phone screenshots show the hosted site. The cloud environment could not independently verify TLS. |
 
 ### 9.2 Checks on the deployed site
 
@@ -348,13 +348,13 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 | Every form | PASS | The only form produces 66.67 for 25, 75, 100 in the hosted English view. The phone screenshot shows the validation message for 25, 75, 101. |
 | Mobile layout | PASS | The phone screenshots show the narrow layout on osa.42web.io. The local 360px browser check also passed. |
 
-An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. The owner’s follow-up screenshots show the restored desktop styling and a working sample calculation. [Hosted observations](evidence/hosted-observations.md) record the limits of that evidence.
+An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. The owner’s follow-up screenshots show the restored desktop styling and a working sample calculation. [Hosted observations](evidence/hosted-observations.md) link the original desktop and mobile screenshots and record the limits of that evidence.
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
 | Check | Why it stays |
 | --- | --- |
-| E1 | no real screenshot evidence/launch-desktop or launch-mobile.png |
+| None | All automated coursework checks passed. |
 
 ## 10. Reflection
 
@@ -368,7 +368,7 @@ The review found a difference between the visual order of the mobile header and 
 
 Deployment exposed a different problem. The first hosted page showed raw HTML without its intended styles, even though the local checks had passed. A single-file build bundled the existing stylesheet and JavaScript into the HTML. The browser policy permits those bundled sections by their hashes. After the replacement, desktop screenshots showed the dark theme, translated content and a mean of 66.67 for the values 25, 75 and 100. Those screenshots documented the visible fix alongside the local browser results.
 
-The site owner later reported checking the published site on a phone and said the requested checks worked. A second person tried the site and reported no issues. That feedback was useful as a basic check, but the second tester’s steps were not recorded in enough detail to reproduce the session. The cloud environment also could not independently reach the published domain, and a hosted mobile screenshot was not archived. The evidence therefore supports specific outcomes, with the source of each result recorded in the report.
+The site owner later reported checking the published site on a phone and said the requested checks worked. A second person tried the site and reported no issues. That feedback was useful as a basic check, but the second tester’s steps were not recorded in enough detail to reproduce the session. The cloud environment also could not independently reach the published domain, and the hosted mobile screenshot did not record the measured CSS viewport. The evidence therefore supports specific outcomes, with the source of each result recorded in the report.
 
 A next improvement would be to make the hosted smoke test repeatable: record the exact phone and browser, test each navigation destination, switch languages from the calculator, and capture both a successful calculation and the error for 101. Keeping the original screenshots with that checklist would make it easier to compare the next release and explain exactly what was verified.
 
