@@ -9,8 +9,10 @@ FIELDS = {"minutes", "rate", "available"}
 
 
 def validate(query):
+    if len(query) > 256:
+        return None
     values = parse_qs(query, keep_blank_values=True)
-    if not FIELDS <= values.keys():
+    if values.keys() != FIELDS or any(len(items) != 1 for items in values.values()):
         return None
     minutes, rate, available = (values[key][0] for key in
                                 ("minutes", "rate", "available"))
