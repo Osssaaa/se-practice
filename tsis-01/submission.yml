@@ -27,7 +27,7 @@ checker:
   pass: 25
   fail: 1
   error: 0
-  commit: "16e60a0"
+  commit: "dbc1492"
   known_fails: [E1]
 review_findings:
   - "T-15: DOM order follows mobile visual order, verified in Chromium"

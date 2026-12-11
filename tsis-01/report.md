@@ -266,7 +266,7 @@ The remaining constraints are recorded in CP1 and the attached handout. The full
 | T-16 | deployed-site | Inspect the owner’s screenshot of the initial upload | Dark theme and orange orbit | Browser default styling and no orbit | FAIL | Initial hosted desktop |
 | T-17 | deployed-site | Inspect the follow-up screenshots | Theme and three language versions render | Dark theme and orbit render, and Kazakh, Russian and English content is visible across the captures | PASS | Owner-provided hosted desktop screenshots |
 | T-18 | deployed-site | Inspect the English sample calculator result | Values: 3 · Mean: 66.67 | Values: 3 · Mean: 66.67 | PASS | Owner-provided hosted desktop screenshot |
-| T-19 | deployed-site | Check the published site on a phone, switch languages, follow links and try 101 | Page fits, controls work and invalid input is rejected | The owner reports that all requested checks worked | PASS | Owner-reported phone check |
+| T-19 | deployed-site | Check the published site on a phone, switch languages, follow links and try 101 | Page fits, controls work and invalid input is rejected | Phone screenshots show the narrow layout, English validation after entering 25, 75, 101, and Kazakh and Russian content. The owner reported that the links worked. | PASS | Owner-reported phone check and screenshots |
 
 ### 7.3 Automated checks
 
@@ -279,7 +279,7 @@ T-07 PASS: Values: 3 · Mean: 66.67
 T-11 PASS: No horizontal overflow in any locale
 ```
 
-See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. T-16–T-18 are desktop observations from the owner’s screenshots. T-19 records the owner’s manual phone check.
+See [unfiltered browser results](evidence/browser-results.json), [desktop capture](evidence/desktop-en.png) and [mobile capture](evidence/mobile-kk.png). Run `python3 tests/browser_checks.py`. A separate hosted run uses the same behaviour checks with an HTTPS URL. T-16–T-18 are desktop observations from the owner’s screenshots. T-19 records the owner’s manual phone check and follow-up screenshots.
 
 ### 7.4 Manual user test
 
@@ -336,7 +336,7 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 | Release tag | tsis-01-release |
 | Launch date | 2026-12-11 UTC (2026-12-12 in Almaty) |
 | Hosting limitations | SSL and file deployment depend on access to InfinityFree panel. |
-| Known limitations | Desktop screenshots and a manual phone report cover the hosted site. Independent TLS verification and a hosted mobile screenshot are still missing. |
+| Known limitations | Desktop and phone screenshots shared in chat cover the hosted site. The image files are not archived in the repository, and the cloud environment could not independently verify TLS. |
 
 ### 9.2 Checks on the deployed site
 
@@ -345,8 +345,8 @@ Review CP3 prototype at /workspace/se-practice/tsis-01/site against report §§2
 | Every language | PASS | Kazakh, Russian and English are visible across the owner’s captures. |
 | Every navigation path | PASS | The owner reports that the links worked during the published-site phone check. |
 | Every asset (images, fonts, styles) | PASS | The follow-up desktop capture shows the dark theme, CSS orbit and typography. The build uses system fonts and no images. |
-| Every form | PASS | The only form produces 66.67 for 25, 75, 100 in the hosted English view. The owner also reported that invalid input worked during the phone check. |
-| Mobile layout | PASS | The owner reported no layout issues in the phone check. The local 360px browser check also passed. |
+| Every form | PASS | The only form produces 66.67 for 25, 75, 100 in the hosted English view. The phone screenshot shows the validation message for 25, 75, 101. |
+| Mobile layout | PASS | The phone screenshots show the narrow layout on osa.42web.io. The local 360px browser check also passed. |
 
 An optional single-file build was prepared from the same four runtime sources. It embeds the CSS and scripts using CSP hashes and was checked in local Chromium. [Local log](evidence/single-file-local.txt) and language screenshots [kk](evidence/lang-kk.png), [ru](evidence/lang-ru.png), [en](evidence/lang-en.png) document the result. These captures are local. The owner’s follow-up screenshots show the restored desktop styling and a working sample calculation. [Hosted observations](evidence/hosted-observations.md) record the limits of that evidence.
 

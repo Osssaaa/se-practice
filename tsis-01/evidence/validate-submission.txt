@@ -9,7 +9,7 @@ PASS   D6   assistant.model is an exact model name or not displayed             
 PASS   D7   site: HTTPS URL, final commit, tag, launch date, languages, authentication  https://osa.42web.io/ at e0b7e020f3d6684bf444df80ec136d0181f2f5bf, tag tsis-01-release, kk, ru, en
 PASS   D8   checker numbers add up                                                      pass + fail + error = 26
 PASS   D9   checker numbers match a run made now                                        declared 25/1/0, a run now gives 25/1/0
-PASS   D10  checker.commit                                                              checker.commit: 16e60a0
+PASS   D10  checker.commit                                                              checker.commit: dbc1492
 PASS   D11  known_fails lists exactly what still fails                                  known_fails matches the checker: ['E1']
 PASS   D12  counts match report.md and ai-evidence.md                                   counts filled and match
 PASS   D13  review_findings: three, each naming what it is about                        3 review findings
