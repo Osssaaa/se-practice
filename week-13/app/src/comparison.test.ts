@@ -31,3 +31,11 @@ test('Malformed or out-of-day input is invalid before booking checks', () => {
   expect(run('23:30', '31', false).reasonCode).toBe('invalid_time');
   expect(run('23:30', '30', false).reasonCode).toBe('available');
 });
+
+test('C3: 121 minutes stays too_long and gives an actionable limit', () => {
+  expect(run('11:30', '121', false)).toEqual({
+    isAvailable: false,
+    reasonCode: 'too_long',
+    message: 'You entered 121 minutes. Choose 120 minutes or less.',
+  });
+});
