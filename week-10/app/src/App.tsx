@@ -1,18 +1,13 @@
 import { useState } from 'react';
-import { canBook } from './booking';
+import { availabilityMessage } from './availability';
 
 const bookings = [{ start: 600, end: 660 }];
-const toMinutes = (time: string) => {
-  const [hour, minute] = time.split(':').map(Number);
-  return hour * 60 + minute;
-};
-
 export default function App() {
   const [start, setStart] = useState('11:00');
   const [end, setEnd] = useState('12:00');
   const [blocked, setBlocked] = useState(false);
   const [checked, setChecked] = useState(false);
-  const available = checked && canBook({ start: toMinutes(start), end: toMinutes(end), now: 540, blocked, bookings });
+  const message = checked && availabilityMessage(start, end, { now: 540, blocked, bookings });
 
   return (
     <main>
@@ -24,7 +19,7 @@ export default function App() {
       </div>
       <label className="blocked"><input type="checkbox" checked={blocked} onChange={event => setBlocked(event.target.checked)} /> Room blocked</label>
       <button type="button" onClick={() => setChecked(true)}>Check availability</button>
-      {checked && <p role="status">{available ? 'Available' : 'Unavailable'}</p>}
+      {checked && <p role="status">{message}</p>}
     </main>
   );
 }
