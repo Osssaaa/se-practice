@@ -30,11 +30,10 @@ export function validateRequest(input: ComparisonInput): BookingRequest | undefi
   return { start, end: start + duration, now: clockMinutes(input.now), blocked: input.roomBlocked, bookings: input.bookings };
 }
 
-const messages: Record<ReasonCode, string> = {
+const messages: Record<Exclude<ReasonCode, 'too_long'>, string> = {
   available: 'Room A-101 is available for this interval.',
   invalid_time: 'Enter valid times and a positive whole-minute duration within the day.',
   past_time: 'Choose a start time later than the current time.',
-  too_long: 'The duration cannot exceed 120 minutes.',
   room_blocked: 'Room A-101 is blocked.',
   overlap: 'The interval overlaps an existing booking.',
 };
@@ -42,5 +41,8 @@ const messages: Record<ReasonCode, string> = {
 export function checkAvailability(input: ComparisonInput) {
   const request = validateRequest(input);
   const reasonCode = request ? availabilityReason(request) : 'invalid_time';
-  return { isAvailable: reasonCode === 'available', reasonCode, message: messages[reasonCode] };
+  const message = reasonCode === 'too_long'
+    ? `You entered ${input.durationMinutes} minutes. Choose 120 minutes or less.`
+    : messages[reasonCode];
+  return { isAvailable: reasonCode === 'available', reasonCode, message };
 }
