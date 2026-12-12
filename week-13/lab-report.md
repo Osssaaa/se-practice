@@ -15,7 +15,7 @@ Codex prepared the author-side work and the written analysis. Human review remai
 | Stack | React, TypeScript, Vite, Vitest 3.2.7 |
 | Test command | npm test from week-13/app |
 | My GitHub username | Osssaaa |
-| My reviewer's GitHub username | |
+| My reviewer's GitHub username | MadiAdilet |
 | The classmate whose PR I review | |
 | AI chat for Parts 7–8 | OpenAI Codex |
 | Its exact model | not displayed |
@@ -191,11 +191,20 @@ Duration is interpolated only after validation and displayed as text. Human revi
 
 ### 7.1 The review I received
 
-Pending a real classmate. The GitHub snapshot shows PR #14 open with no requested reviewer, reviews or comments. There is no decision or reviewer conversation to quote. No reviewer pushed or approved.
+| Item | Value |
+| --- | --- |
+| Reviewer | MadiAdilet |
+
+| # | The reviewer’s comment | My answer | Changed |
+| --- | --- | --- | --- |
+| 1 | The 121-minute message now gives the entered value, the 120-minute limit, and a clear next step. Can you confirm the message also echoes a different valid over-limit input, such as 122 minutes, while keeping the same limit and guidance? A second input would catch a regression that accidentally hardcodes 121 in the UI message. | Verified on the current PR commit with a focused Vitest check. For 11:30 + 122 minutes the result is Unavailable with reason code `too_long`, and the message reads: “You entered 122 minutes. Choose 120 minutes or less.” The value is taken from the validated input. [Reply](https://github.com/Osssaaa/se-practice/pull/14#discussion_r4898957272) | No source change; verified on the current commit. |
+| 2 | The booking logic already tests that exactly 120 minutes is allowed. Can you also confirm that the comparison function still reports an available room at the boundary, for example with run('11:30', '120', false) using these fixtures? That would verify the accepted case through the same path as C3. | Verified in the same focused Vitest check. With Room A-101, now 09:00, and the existing B1/B2 fixtures, 11:30 + 120 minutes returns `isAvailable: true` and reason code `available` through the same comparison function as C3. No code changes were needed to answer either question. [Reply](https://github.com/Osssaaa/se-practice/pull/14#discussion_r4898957325) | No source change; verified on the current commit. |
+
+The submitted review status is COMMENTED. It contains two substantive questions, both answered in the corresponding GitHub threads. Formal approval remains pending. The [conversation capture](evidence/pr-review.png) displays the actual comments and replies retrieved from the GitHub API.
 
 ### 7.2 The review I gave
 
-Pending the classmate's PR URL. No comments, replies or verdict were posted on another repository.
+Skipped at the student's request. No reciprocal PR or review is claimed.
 
 ## 8. Task 7 — the simulated AI-agent review
 
@@ -268,14 +277,14 @@ Return the diff against the branch base, the output and exit status from both co
 | Issue is clear and linked to the PR | yes | PR #14 links the two scoped issues #12 and #13. |
 | Diff is focused; no secrets or unrelated changes | yes | fix.diff contains two app files and the comparison logic is unchanged. |
 | Required tests pass and evidence is visible | yes | C1–C7 observed before and after; 42 passing tests and two browser captures. |
-| Reviewer questions are answered | no | No classmate review or questions received. |
-| Human reviewer approves before merge | no | GitHub reports no review decision on PR #14. |
+| Reviewer questions are answered | yes | Both GitHub threads contain verified replies. |
+| Human reviewer approves before merge | no | GitHub records a COMMENTED review from MadiAdilet. Formal approval remains pending. |
 
 **Decision:** NO MERGE
 
 | Item | Status |
 | --- | --- |
-| Blocker and next step | Obtain an actual classmate review, answer their questions and check the gate again. |
+| Blocker and next step | Wait for MadiAdilet to formally approve PR #14, then check the gate again. |
 | Merge commit | None. PR #14 and issues #12 and #13 remain open. |
 
 ```text
@@ -298,7 +307,7 @@ Return the diff against the branch base, the output and exit status from both co
 | Branch | fix/duration-feedback |
 | Commit IDs | b02eb75 and a961c4b |
 | Pull request | #14 |
-| Reviewer | Pending classmate |
+| Reviewer | MadiAdilet, formal approval pending |
 | Test result | 7/7 browser cases unchanged, C3 copy improved, 42/42 passing Vitest tests |
 | Final merge status | NO MERGE, awaiting peer approval |
 
@@ -307,13 +316,12 @@ Return the diff against the branch base, the output and exit status from both co
 | Check | Why it stays |
 | --- | --- |
 | A1 | The C3 regression exists and passes on fix/duration-feedback. This branch still holds the baseline because the merge gate is open. |
-| E3 | No screenshot of a human review conversation because no review was received. |
-| L1 | The two peer identities are pending. |
-| L7 | Incoming peer review, discussion and decision remain pending. |
-| L8 | The classmate's PR, outgoing review and replies remain pending. |
+| L1 | The reciprocal review was skipped at the student’s request. |
+| L7 | The classmate commented and both questions were answered. Formal approval is pending. |
+| L8 | The reciprocal review was skipped at the student’s request. |
 
 ## 10. Reflection
 
 *Drafted by Codex. The worksheet asks for the student's own reflection.*
 
-The wording change in C3 was small, but running all seven cases twice separated a message change from a rule change. The baseline correctly returned too_long. The new assertion failed only because the old feedback did not identify the entered value or the next action. On the fix branch C2 still accepted exactly 120 minutes, and C7 showed the same two bookings. The simulated AI review pointed out that a function test alone cannot demonstrate the text actually appears on the form, so the browser runs and captures matter. The merge gate served a different purpose from tests. Green checks and a short diff still leave two open human-review gates, so the feature PR and the two issues remain open.
+The wording change in C3 was small, but running all seven cases twice separated a message change from a rule change. The baseline correctly returned too_long. The new assertion failed only because the old feedback did not identify the entered value or the next action. On the fix branch C2 still accepted exactly 120 minutes, and C7 showed the same two bookings. The simulated AI review pointed out that a function test alone cannot demonstrate the text actually appears on the form, so the browser runs and captures matter. The merge gate served a different purpose from tests. Green checks and a short diff still leave the formal approval gate open, so the feature PR and the two issues remain open.
