@@ -1,0 +1,2 @@
+final blank start: Enter a start and end time.
+Desktop touching interval available. Mobile blocked interval unavailable; no horizontal overflow at 393px.

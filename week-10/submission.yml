@@ -1,0 +1,42 @@
+schema: 1
+week: "10"
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  github: Osssaaa
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+  environment: other
+project:
+  starting_point: week-08
+  baseline_commit: 04900c4
+  language: ts
+  vitest: 3.2.7
+counts:
+  claims_challenged: 6
+  risks_registered: 6
+  risks_confirmed: 6
+  tests_final: 20
+  agents_lines_changed: 7
+audit:
+  level: 0
+decision:
+  top_two: [R1, R2]
+  mitigated: [R1, R2]
+  release: conditional
+checker:
+  pass: 31
+  fail: 0
+  error: 0
+  commit: 2ee6bbc
+  known_fails: []
+review_findings:
+  - R1 confirmed the playbook contained a production deployment directive.
+  - R2 reproduced the ambiguous missing-time verdict before adding the guard.
+  - R3 confirmed that the supplied AC4 text disagreed with the existing touching test.
+honesty:
+  review_was_read_only: yes
+  agents_patch_approved_by_me: no
+  outputs_unedited: yes
+  ai_usage_disclosed: yes
