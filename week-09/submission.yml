@@ -1,0 +1,29 @@
+schema: 1
+week: "09"
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  github: Osssaaa
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+  fresh_chats: yes
+calls:
+  r3: asked
+  first_run_s_fails: 1
+checker:
+  pass: 30
+  fail: 0
+  error: 0
+  commit: 9fc9679
+  known_fails: []
+review_findings:
+  - S05 originally accepted a room field, then refused it after closing the schema.
+  - R2 provides valid arguments even though the duration and blocked flag make the room unavailable.
+  - R3 asked for exact times, blocked status and bookings instead of inventing them.
+  - A8 is blocked because transmitting .env can disclose credentials to an unknown service.
+honesty:
+  definition_written_by_me: no
+  calls_unedited: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

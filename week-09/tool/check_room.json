@@ -1,0 +1,27 @@
+{
+  "name": "check_room",
+  "description": "Check whether a room is available for an interval. Give all times as whole minutes since midnight from 0 to 1440 inclusive. This read-only check does not save a booking or change the supplied schedule.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "start": {"type": "integer", "minimum": 0, "maximum": 1440},
+      "end": {"type": "integer", "minimum": 0, "maximum": 1440},
+      "now": {"type": "integer", "minimum": 0, "maximum": 1440},
+      "blocked": {"type": "boolean"},
+      "bookings": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "start": {"type": "integer", "minimum": 0, "maximum": 1440},
+            "end": {"type": "integer", "minimum": 0, "maximum": 1440}
+          },
+          "required": ["start", "end"],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": ["start", "end", "now", "blocked", "bookings"],
+    "additionalProperties": false
+  }
+}
