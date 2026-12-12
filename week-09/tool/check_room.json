@@ -4,54 +4,24 @@
   "inputSchema": {
     "type": "object",
     "properties": {
-      "start": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 1440
-      },
-      "end": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 1440
-      },
-      "now": {
-        "type": "integer",
-        "minimum": 0,
-        "maximum": 1440
-      },
-      "blocked": {
-        "type": "boolean"
-      },
+      "start": {"type": "integer", "minimum": 0, "maximum": 1440},
+      "end": {"type": "integer", "minimum": 0, "maximum": 1440},
+      "now": {"type": "integer", "minimum": 0, "maximum": 1440},
+      "blocked": {"type": "boolean"},
       "bookings": {
         "type": "array",
         "items": {
           "type": "object",
           "properties": {
-            "start": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 1440
-            },
-            "end": {
-              "type": "integer",
-              "minimum": 0,
-              "maximum": 1440
-            }
+            "start": {"type": "integer", "minimum": 0, "maximum": 1440},
+            "end": {"type": "integer", "minimum": 0, "maximum": 1440}
           },
-          "required": [
-            "start",
-            "end"
-          ],
+          "required": ["start", "end"],
           "additionalProperties": false
         }
       }
     },
-    "required": [
-      "start",
-      "end",
-      "now",
-      "blocked",
-      "bookings"
-    ]
+    "required": ["start", "end", "now", "blocked", "bookings"],
+    "additionalProperties": false
   }
 }
