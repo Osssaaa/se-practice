@@ -1,0 +1,48 @@
+schema: 1
+week: "11"
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  github: Osssaaa
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+  environment: other
+reviewer:
+  tool: OpenAI Codex
+  model: not displayed
+  same_model_as_builder: yes
+project:
+  starting_point: week-10
+  baseline_commit: 9552a71
+  language: ts
+  vitest: 3.2.7
+feature:
+  adapter: mock
+  timeout_ms: 700
+  prompt_chosen: B
+counts:
+  tests_baseline: 20
+  tests_final: 32
+  cases_run: 9
+  findings_verified: 5
+  findings_confirmed: 4
+decision:
+  fixed: [V1, V3]
+  demo_ready: yes
+checker:
+  pass: 27
+  fail: 0
+  error: 0
+  commit: 3645cd5
+  known_fails: []
+review_findings:
+  - V1 reproduced an explanation with the right status but a wrong reason.
+  - V2 reproduced an invented time written in words and was covered by the V1 fix.
+  - V3 proved that the initial implementation left a deadline timer scheduled after the mock settled.
+honesty:
+  changes_reviewed_by_me: no
+  no_key_in_browser: yes
+  review_was_read_only: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

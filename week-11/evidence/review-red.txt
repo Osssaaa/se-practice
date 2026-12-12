@@ -1,0 +1,104 @@
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/se-practice/week-11/app
+
+ ✓ src/availability.test.ts (1 test) 1ms
+ ✓ src/booking.test.ts (19 tests) 3ms
+ ❯ src/explain.test.ts (12 tests | 3 failed) 10ms
+   ✓ E1 F1: touching is available and explained 1ms
+   ✓ E2 F2: overlap is explained as unavailable 0ms
+   ✓ E3 F2: blocked room remains unavailable 0ms
+   ✓ E4 F3: reversed times have a reason and malformed times are rejected 0ms
+   ✓ E5 F1: past start retains its deterministic reason 0ms
+   ✓ E6 F3: blank label does not call the adapter 0ms
+   ✓ E7 F3: a 500-character label is rejected 0ms
+   ✓ E8 F4: a nonresponding adapter falls back at its timeout 2ms
+   ✓ E9 F4: simulated adapter error falls back to the deterministic reason 0ms
+   × V1: matching status with the wrong reason is rejected 4ms
+     → expected { …(2) } to deeply equal { …(2) }
+   × V2: an invented time in words is rejected 1ms
+     → expected { …(2) } to deeply equal { …(2) }
+   × V3: a settled adapter clears its deadline timer 1ms
+     → expected 1 to be +0 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/explain.test.ts > V1: matching status with the wrong reason is rejected
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "explanation": "Unavailable because the room is blocked.",
+-   "source": "fallback",
++   "explanation": "Unavailable because the request overlaps an existing booking.",
++   "source": "generated",
+  }
+
+ ❯ src/explain.test.ts:68:18
+     66|   const result = await explainAvailability(input('11:00', '12:00', tru…
+     67|     async () => ({ explanation: 'Unavailable because the request overl…
+     68|   expect(result).toEqual({ explanation: 'Unavailable because the room …
+       |                  ^
+     69| });
+     70| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/explain.test.ts > V2: an invented time in words is rejected
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "explanation": "Available because the room is free.",
+-   "source": "fallback",
++   "explanation": "Available because the room is free until noon.",
++   "source": "generated",
+  }
+
+ ❯ src/explain.test.ts:74:18
+     72|   const result = await explainAvailability(input('11:00', '11:30'),
+     73|     async () => ({ explanation: 'Available because the room is free un…
+     74|   expect(result).toEqual({ explanation: 'Available because the room is…
+       |                  ^
+     75| });
+     76| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/explain.test.ts > V3: a settled adapter clears its deadline timer
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/explain.test.ts:81:32
+     79|   try {
+     80|     await explainAvailability(input());
+     81|     expect(vi.getTimerCount()).toBe(0);
+       |                                ^
+     82|     await explainAvailability(input(), async () => { throw new Error('…
+     83|     expect(vi.getTimerCount()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 29 passed (32)
+   Start at  14:16:56
+   Duration  289ms (transform 143ms, setup 0ms, collect 208ms, tests 14ms, environment 0ms, prepare 175ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
