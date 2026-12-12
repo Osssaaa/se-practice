@@ -25,3 +25,13 @@ test('T14 availability is repeatable', () => {
 test('Blocked room is unavailable', () => expect(canBook({ ...request(), blocked: true })).toBe(false));
 test('121 minutes is too long', () => expect(canBook({ ...request(), end: 781 })).toBe(false));
 test('An interval may end at midnight', () => expect(canBook({ ...request(), start: 1390, end: 1440 })).toBe(true));
+
+test('BUG-A touching a booking remains available', () => {
+  expect(canBook({ ...request(), bookings: [existing] })).toBe(true);
+});
+test('BUG-B available probe preserves bookings', () => {
+  const bookings = [{ start: 600, end: 630 }];
+  const copy = structuredClone(bookings);
+  expect(canBook({ ...request(), bookings })).toBe(true);
+  expect(bookings).toEqual(copy);
+});
