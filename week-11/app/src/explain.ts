@@ -44,12 +44,9 @@ export const mockFailureAdapter: Adapter = async () => {
 
 function validOutput(value: unknown, input: ExplanationInput): value is { explanation: string } {
   if (typeof value !== 'object' || value === null || !('explanation' in value)) return false;
-  const text = value.explanation;
-  if (typeof text !== 'string' || !text.trim() || text.length > 280) return false;
-  const sentences = text.split(/[.!?]+/).filter(part => part.trim());
-  const times = text.match(/\b\d{1,2}:\d{2}\b/g) ?? [];
-  const status = input.isAvailable ? /^Available\b/ : /^Unavailable\b/;
-  return sentences.length <= 2 && status.test(text) && times.every(time => time === input.start || time === input.end);
+  // The local adapter has a closed vocabulary. Exact comparison checks the
+  // status and reason together and prevents any extra claims or time references.
+  return value.explanation === messages[input.reasonCode];
 }
 
 export async function explainAvailability(
