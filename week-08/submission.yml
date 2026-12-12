@@ -1,57 +1,37 @@
-# week-08/submission.yml — declaration for Practice #08.
-# Facts only; explanations are in lab-report.md.
-
 schema: 1
 week: "08"
-
 student:
   name: Ospanali Nurtayev
-  student_id: 24B031938
+  student_id: "24B031938"
   github: Osssaaa
-
 assistant:
-  tool: Claude
-  model: Claude Opus 5.5
-
+  tool: OpenAI Codex
+  model: not displayed
 skill:
-  installed: no
-  simulation_declared: yes
-  zip_identical: yes
-
-reproduction:
-  baseline_pass: 14
-  buggy_pass: 13
-  buggy_fail: 1
-  regression_red_fail: 3
-  failing_tests_commit: de16e94
-
-repair:
-  bug_a_commit: 78a54fe
-  bug_b_commit: 379e9f5
-  canbook_lines_changed: 2
-  final_pass: 16
-  final_fail: 0
-
-comparison:
-  input_similarity: 0.98
-  same_input_both_chats: yes
-  both_questions_as_written: yes
-
-checker:   # official tests/check_debugging.py NOT RUN yet (Week_08.zip not available) — replace with its real numbers
-  pass: 0
+  environment: prompt-only
+  invoked: no
+project:
+  language: ts
+  vitest: 3.2.7
+counts:
+  tests_final: 19
+  buggy_failed: 1
+  defects_logged: 2
+  lines_changed: 2
+checker:
+  pass: 31
   fail: 0
   error: 0
-  commit: 379e9f5
-
-self_check:
-  pass: 47
-  fail: 0
-
+  commit: 5737d55
+  known_fails: []
+verdict:
+  skill_helped: no-difference
 review_findings:
-  - The Week 07 suite missed BUG-A entirely; no test asked for a slot touching an existing booking.
-  - The first BUG-B test (720-780) failed for the wrong reason because it touches 780-840, so BUG-A refused it before the push; moved to 660-720.
-  - The with-skill chat's hypothesis that passing tests share one array was refuted against the code (fresh fixture per test, shuffled run green).
-
+  - BUG-A rejected a touching interval before the strict operators were restored.
+  - BUG-B mutated the schedule only after the independent free interval was accepted.
+  - T14 reproduced mutation between consecutive calls on the same schedule.
 honesty:
-  can_explain_everything_submitted: yes
+  buggy_function_pasted_unchanged: yes
+  same_input_both_chats: yes
+  outputs_unedited: yes
   ai_usage_disclosed: yes
