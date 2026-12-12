@@ -1,0 +1,20 @@
+code T1 PASS true available
+code T2 PASS false overlap
+code T3 PASS false room_blocked
+code T4 PASS false invalid_time
+code T5 PASS false too_long
+code T6 PASS false past_time
+code T7 PASS true available
+code T8 PASS B1 600-660 and B2 840-900 unchanged
+code DAST PASS three malformed durations rejected; no markup or dialog
+code browser timed ms 1131
+lowcode T1 PASS true available
+lowcode T2 PASS false overlap
+lowcode T3 PASS false room_blocked
+lowcode T4 PASS false invalid_time
+lowcode T5 PASS false too_long
+lowcode T6 PASS false past_time
+lowcode T7 PASS true available
+lowcode T8 PASS B1 600-660 and B2 840-900 unchanged
+lowcode DAST PASS three malformed durations rejected; no markup or dialog
+lowcode browser timed ms 855
