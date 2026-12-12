@@ -1,0 +1,2 @@
+R1: Available; booking array unchanged
+R2: Unavailable; booking array unchanged
