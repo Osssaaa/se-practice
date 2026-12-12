@@ -1,0 +1,2 @@
+13	OPEN	Add a regression test for 121 minutes	bug	2026-12-12T14:31:08Z
+12	OPEN	Improve feedback for invalid duration > 120	enhancement	2026-12-12T14:31:10Z
