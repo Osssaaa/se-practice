@@ -1,0 +1,19 @@
+
+> smart-campus-availability@0.0.0 test
+> vitest run -t BUG-B
+
+
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
+
+ ✓ src/booking.test.ts (19 tests | 18 skipped) 2ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 18 skipped (19)
+   Start at  13:59:22
+   Duration  205ms (transform 38ms, setup 0ms, collect 35ms, tests 2ms, environment 0ms, prepare 54ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
