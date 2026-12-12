@@ -1,0 +1,89 @@
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
+
+ ❯ src/booking.test.ts (19 tests | 2 failed) 8ms
+   ✓ T01 free interval 1ms
+   ✓ T02 free interval between bookings 0ms
+   ✓ T03 identical booking conflicts 0ms
+   ✓ T04 overlap at start conflicts 0ms
+   ✓ T05 overlap at end conflicts 0ms
+   ✓ T06 enclosed request conflicts 0ms
+   ✓ T07 enclosing request conflicts 0ms
+   ✓ T08 a separate schedule can be free 0ms
+   ✓ T09 equal endpoints are invalid 0ms
+   ✓ T10 reversed endpoints are invalid 0ms
+   ✓ T11 start in the past is invalid 0ms
+   ✓ T12 end after midnight is invalid 0ms
+   ✓ T13 exactly 120 minutes is valid 0ms
+   × T14 availability is repeatable 4ms
+     → expected false to be true // Object.is equality
+   ✓ Blocked room is unavailable 0ms
+   ✓ 121 minutes is too long 0ms
+   ✓ An interval may end at midnight 0ms
+   ✓ BUG-A touching a booking remains available 0ms
+   × BUG-B available probe preserves bookings 2ms
+     → expected [ { start: 600, end: 630 }, …(1) ] to deeply equal [ { start: 600, end: 630 } ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T14 availability is repeatable
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:23:25
+     21|   const slot = { ...request(), bookings: [] };
+     22|   expect(canBook(slot)).toBe(true);
+     23|   expect(canBook(slot)).toBe(true);
+       |                         ^
+     24| });
+     25| test('Blocked room is unavailable', () => expect(canBook({ ...request(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/booking.test.ts > BUG-B available probe preserves bookings
+AssertionError: expected [ { start: 600, end: 630 }, …(1) ] to deeply equal [ { start: 600, end: 630 } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "end": 630,
+      "start": 600,
+    },
++   {
++     "end": 720,
++     "start": 660,
++   },
+  ]
+
+ ❯ src/booking.test.ts:36:20
+     34|   const copy = structuredClone(bookings);
+     35|   expect(canBook({ ...request(), bookings })).toBe(true);
+     36|   expect(bookings).toEqual(copy);
+       |                    ^
+     37| });
+     38| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  13:59:21
+   Duration  180ms (transform 28ms, setup 0ms, collect 26ms, tests 8ms, environment 0ms, prepare 39ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
