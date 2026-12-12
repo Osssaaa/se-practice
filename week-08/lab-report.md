@@ -1,166 +1,409 @@
-# Practice #08 — Fix and Improve a Buggy Codebase
+# Week 08 — Lab report
 
-**Student:** Ospanali Nurtayev · 24B031938 · **Branch / folder:** `week-08` · **AI level:** D (see `AI_USAGE.md`)
+**Name:** Ospanali Nurtayev
+**Group:** 16-19
+**Date:** 2026-12-12
 
-> **Read this first: how this lab was made.** Claude did all the setup, tests, patches, chat runs and the first draft of this report. `AI_USAGE.md` says so in full. The course templates (`Week_08.zip`) and my real Week 07 project were not available in the session where this was built, so the Week 07 app and suite (T01–T14) and the "provided" buggy `canBook` in `buggy/booking.ts` are a **reconstruction**. They were written to match the handout: BUG-A is touching endpoints counted as a conflict, BUG-B is the function changing the original array. If the official `buggy/booking.ts` differs, this lab has to be re-run against it. The official `tests/check_debugging.py` was not available, so I did not run it (see §10).
-
----
+Codex prepared this revision using the official Week 08 archive. The hypotheses, comparison and conclusion are AI-authored and disclosed for student review.
 
 ## 1. Setup
 
-```bash
-git checkout -b week-08
-mkdir week-08 && git checkout week-07 -- week-07/app && git mv week-07/app week-08/app
-cd week-08/app && npm install && npm test
+| Item | Value |
+| --- | --- |
+| Assistant I debugged with | OpenAI Codex |
+| Exact model | not displayed |
+| Where the skill was installed | Prompt-only simulation with two fresh Codex agents |
+| Where I ran the tests | Codex Cloud Linux |
+| Vitest version | 3.2.7 |
+| Language | ts |
+
+## 2. Task 1 — baseline, buggy code, failing tests
+
+### 2.1 My Week 07 suite on my own code
+
+The repository's previous Week 08 submission already described its Week 07 baseline as reconstructed. This rerun adapted those coverage topics to the official one-room contract and added the missing blocked, 121-minute and midnight cases. The original Week 07 project was unavailable. Baseline commit: `85b4ee3`.
+
+```text
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
+
+ ✓ src/booking.test.ts (17 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  13:58:44
+   Duration  164ms (transform 28ms, setup 0ms, collect 27ms, tests 3ms, environment 0ms, prepare 39ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 ```
 
-Stack: TypeScript, Vitest 2.1.9, Node 22. Times are minutes since midnight. The acceptance criteria are written as comments above `canBook`:
+### 2.2 The same suite on the provided canBook
 
-| AC | Rule |
-|---|---|
-| AC1 | start must be before end |
-| AC2 | the request lies inside opening hours, 08:00–22:00 (480–1320) |
-| AC3 | a request that overlaps a booking of the same room is refused |
-| AC4 | touching endpoints are **not** a conflict |
-| AC5 | other rooms never conflict |
-| AC6 | `canBook` never changes the `bookings` array |
+Commit `e370d05` copied the exact function from the supplied TypeScript file. T14 detects mutation because the first successful check inserts the same interval that the second check then rejects.
 
-Fixture used by the tests: room A is booked 540–600 and 780–840, room B is booked 540–660.
+```text
 
-## 2. Reproduction
+> smart-campus-availability@0.0.0 test
+> vitest run
 
-### 2.1 Baseline: Week 07 suite on the Week 07 code
-**14/14 passed.** Raw output: `evidence/run-1-baseline.txt`.
 
-![baseline](evidence/run-1-baseline.png)
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
 
-### 2.2 After pasting the provided `canBook`, unchanged
-**13 passed, 1 failed (T14).** Raw output: `evidence/run-2-buggy.txt`. Commit `742a082`.
+ ❯ src/booking.test.ts (17 tests | 1 failed) 6ms
+   ✓ T01 free interval 1ms
+   ✓ T02 free interval between bookings 0ms
+   ✓ T03 identical booking conflicts 0ms
+   ✓ T04 overlap at start conflicts 0ms
+   ✓ T05 overlap at end conflicts 0ms
+   ✓ T06 enclosed request conflicts 0ms
+   ✓ T07 enclosing request conflicts 0ms
+   ✓ T08 a separate schedule can be free 0ms
+   ✓ T09 equal endpoints are invalid 0ms
+   ✓ T10 reversed endpoints are invalid 0ms
+   ✓ T11 start in the past is invalid 0ms
+   ✓ T12 end after midnight is invalid 0ms
+   ✓ T13 exactly 120 minutes is valid 0ms
+   × T14 availability is repeatable 4ms
+     → expected false to be true // Object.is equality
+   ✓ Blocked room is unavailable 0ms
+   ✓ 121 minutes is too long 0ms
+   ✓ An interval may end at midnight 0ms
 
-![buggy](evidence/run-2-buggy.png)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
-The Week 07 suite caught **only one symptom**. BUG-A does not show at all, because no Week 07 test asks for a slot that touches an existing booking. BUG-B shows only indirectly, through T14.
+ FAIL  src/booking.test.ts > T14 availability is repeatable
+AssertionError: expected false to be true // Object.is equality
 
-### 2.3 Regression tests: both fail on the buggy code
-I added two tests, BUG-A and BUG-B, in commit `de16e94`, without touching `canBook`:
+- Expected
++ Received
 
-```ts
-it("BUG-A touching endpoints are not a conflict (10:00–11:00 after 09:00–10:00)", () => {
-  expect(canBook(fixture(), { room: "A", start: 600, end: 660 })).toBe(true);
-});
-it("BUG-B canBook does not change the bookings array (available request 660–720)", () => {
-  const bookings = fixture();
-  const copy = structuredClone(bookings);
-  expect(canBook(bookings, { room: "A", start: 660, end: 720 })).toBe(true);
-  expect(bookings).toEqual(copy);
-});
+- true
++ false
+
+ ❯ src/booking.test.ts:23:25
+     21|   const slot = { ...request(), bookings: [] };
+     22|   expect(canBook(slot)).toBe(true);
+     23|   expect(canBook(slot)).toBe(true);
+       |                         ^
+     24| });
+     25| test('Blocked room is unavailable', () => expect(canBook({ ...request(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  13:58:45
+   Duration  156ms (transform 27ms, setup 0ms, collect 26ms, tests 6ms, environment 0ms, prepare 38ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
 ```
 
-Result: **3 failed / 13 passed (16)**. BUG-A fails with `expected false to be true`. BUG-B fails with `expected [ …(4) ] to deeply equal [ …(3) ]`, the array gained `{A, 660, 720}`. Raw output: `evidence/run-3-regression-red.txt`.
+### 2.3 One failing test per bug
 
-![red](evidence/run-3-regression-red.png)
+Commit `4d9d151` adds a touching request for BUG-A and a separate, free interval with a before-call snapshot for BUG-B. The first can fail before the mutation, and the second reaches it.
 
-**One bug hid another.** My first BUG-B test used 720–780, as in the handout's example. In this fixture, 720–780 *touches* the 780–840 booking. BUG-A therefore returned `false` before the `push` line ever ran, and the test failed on `.toBe(true)` and not on the array comparison. That is the wrong reason. Raw output: `evidence/run-3a-bugB-test-wrong-reason.txt`. I changed the request to 660–720, which touches nothing (600 < 660 and 720 < 780). After that change the test failed on the array diff, which is the right reason.
+```text
 
-## 3. Hypotheses (before asking any AI)
+> smart-campus-availability@0.0.0 test
+> vitest run
 
-> ✏️ **DRAFT — reread, change into your own words, and keep only what you agree with.**
 
-| Failure | My hypothesis | How I checked |
-|---|---|---|
-| T14 (2nd call returns `false`) | Something from the 1st call stays behind. Since the function takes the array, it probably writes the accepted request into it, and the 2nd call then conflicts with its own copy. | Line 69 passes and line 70 fails, so the answer changes between calls with identical input. Only state can do that. |
-| BUG-A (600–660 refused) | The overlap test uses `<=`, so `600 <= 600` makes touching count as overlap. Bookings are treated as closed intervals `[s,e]`, where they should be half-open `[s,e)`. | Traced by hand: `600<=600 && 540<=660` is `true`, so the function returns `false`. |
-| BUG-B (array 3 → 4) | Same cause as T14: `(bookings as Booking[]).push(request)`. The `as` cast silences the `readonly` type. | The extra element in the diff is exactly the request. |
-| BUG-B first draft (720–780) | It did not reach the push. It was refused first, because it touches 780–840, which is BUG-A. | Moving the request to 660–720 changed the failure message to the array diff. |
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
 
-## 4. The skill
+ ❯ src/booking.test.ts (19 tests | 3 failed) 12ms
+   ✓ T01 free interval 1ms
+   ✓ T02 free interval between bookings 0ms
+   ✓ T03 identical booking conflicts 0ms
+   ✓ T04 overlap at start conflicts 0ms
+   ✓ T05 overlap at end conflicts 0ms
+   ✓ T06 enclosed request conflicts 0ms
+   ✓ T07 enclosing request conflicts 0ms
+   ✓ T08 a separate schedule can be free 0ms
+   ✓ T09 equal endpoints are invalid 0ms
+   ✓ T10 reversed endpoints are invalid 0ms
+   ✓ T11 start in the past is invalid 0ms
+   ✓ T12 end after midnight is invalid 0ms
+   ✓ T13 exactly 120 minutes is valid 0ms
+   × T14 availability is repeatable 7ms
+     → expected false to be true // Object.is equality
+   ✓ Blocked room is unavailable 0ms
+   ✓ 121 minutes is too long 0ms
+   ✓ An interval may end at midnight 0ms
+   × BUG-A touching a booking remains available 0ms
+     → expected false to be true // Object.is equality
+   × BUG-B available probe preserves bookings 2ms
+     → expected [ { start: 600, end: 630 }, …(1) ] to deeply equal [ { start: 600, end: 630 } ]
 
-`skills/bug-detector/SKILL.md` was typed exactly as in the handout and zipped as `bug-detector.zip`, which contains `bug-detector/SKILL.md`. The zipped file is byte-identical to the committed one (checked with `cmp` and by `tools/self_check.py`).
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
 
-**Installation: prompt-only simulation, declared.** The skill was **not** installed through an assistant's skill-upload UI, so there is **no `evidence/install.png`**. I did not fake one. In its place, the second chat ran in a fresh session with the exact text of SKILL.md pre-loaded as "installed and enabled". The setup is described in `chats/simulation-setup.md`.
+ FAIL  src/booking.test.ts > T14 availability is repeatable
+AssertionError: expected false to be true // Object.is equality
 
-> If you install the zip yourself in ChatGPT or Claude, add the screenshot as `evidence/install.png` and change this section to say so.
+- Expected
++ Received
 
-## 5. Diagnosis without the skill
+- true
++ false
 
-Fresh session, no skill. The input, verbatim: `chats/input-without-skill.md`. It starts with *"Find the root cause of the failed room-booking test. Propose minimal patch and regression test. Do not edit code."*, followed by AC1–AC6, the failing output and the code.
-Output, verbatim: `chats/output-without-skill.md`.
+ ❯ src/booking.test.ts:23:25
+     21|   const slot = { ...request(), bookings: [] };
+     22|   expect(canBook(slot)).toBe(true);
+     23|   expect(canBook(slot)).toBe(true);
+       |                         ^
+     24| });
+     25| test('Blocked room is unavailable', () => expect(canBook({ ...request(…
 
-Summary: it found **two defects**. The `push` breaks AC6 and explains both BUG-B and T14, including why line 70 fails and line 69 does not. The `<=` breaks AC4 and explains BUG-A, and it also noted that 480–540 would be refused. It proposed a two-line patch as a diff and 8 regression tests, including a frozen-array test and one-minute-overlap boundary tests.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
-## 6. Diagnosis with the skill
+ FAIL  src/booking.test.ts > BUG-A touching a booking remains available
+AssertionError: expected false to be true // Object.is equality
 
-Fresh session, skill on (simulated). The input is identical except for the first line: *"Use the bug-detector skill to diagnose the failed room-booking test."* The two inputs are **98.0 % similar** (difflib).
-Output, verbatim: `chats/output-with-skill.md`.
+- Expected
++ Received
 
-Summary: the same two defects, D1 (`<=`, AC4, BUG-A) and D2 (`push`, AC6, BUG-B and T14). The output followed the skill's structure: defect, evidence, root cause, fix, test. It had an explicit **confirmed vs hypotheses** section with 3 hypotheses, and its regression tests came as a table of input and expected result. It also stated that fixing D1 alone would not fix T14.
+- true
++ false
 
-## 7. Comparison — each claim judged against the code
+ ❯ src/booking.test.ts:30:59
+     28| 
+     29| test('BUG-A touching a booking remains available', () => {
+     30|   expect(canBook({ ...request(), bookings: [existing] })).toBe(true);
+       |                                                           ^
+     31| });
+     32| test('BUG-B available probe preserves bookings', () => {
 
-How each claim was checked: I re-ran the claim as a test against the buggy commit `de16e94` or the fixed code, or traced the code by hand. The probe tests are listed in the "How checked" column; they were run once and are not committed.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
 
-| # | Claim | Chat | Verdict vs code | How checked |
+ FAIL  src/booking.test.ts > BUG-B available probe preserves bookings
+AssertionError: expected [ { start: 600, end: 630 }, …(1) ] to deeply equal [ { start: 600, end: 630 } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "end": 630,
+      "start": 600,
+    },
++   {
++     "end": 720,
++     "start": 660,
++   },
+  ]
+
+ ❯ src/booking.test.ts:36:20
+     34|   const copy = structuredClone(bookings);
+     35|   expect(canBook({ ...request(), bookings })).toBe(true);
+     36|   expect(bookings).toEqual(copy);
+       |                    ^
+     37| });
+     38| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+   Start at  13:58:45
+   Duration  187ms (transform 31ms, setup 0ms, collect 34ms, tests 12ms, environment 0ms, prepare 45ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+```
+
+## 3. Defect log
+
+| Defect | Test ID | Input | Expected | Actual | Suspected cause |
+| --- | --- | --- | --- | --- | --- |
+| BUG-A | BUG-A touching a booking remains available | Existing 600–660, request 660–720, now 540 | Available | Unavailable | Inclusive endpoints in the overlap comparison count equality as a conflict. |
+| BUG-B | BUG-B available probe preserves bookings | Existing 600–630, request 660–720, now 540 | Available, unchanged schedule | Available with an extra booking in the caller's array | bookings.push runs on the success path and changes the original array. |
+
+## 4. Tasks 2–3 — the skill
+
+| Check | yes / no |
+| --- | --- |
+| File is plain UTF-8 and named SKILL.md | yes |
+| YAML delimiters are exactly three hyphens | yes |
+| Name and description identify the skill and its use | yes |
+| Full skill file contains no private data or secrets | yes |
+
+```text
+Archive:  skills/bug-detector.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+      572  2026-12-11 12:14   bug-detector/SKILL.md
+---------                     -------
+      572                     1 file
+```
+
+The skill procedure was used through a prompt-only simulation. The platform did not install a skill. [install.png](evidence/install.png) is a browser capture of the saved simulation transcript, including the wrapper and the agent response.
+
+## 5. Task 4 — without the skill
+
+```text
+Find the root cause of the failed room-booking test. Propose minimal patch and regression test. Do not edit code.
+
+Context: AC1 future valid interval, AC2 at most 120 minutes, AC3 reject blocked, AC4 touching is allowed and overlap is not, AC5 preserve bookings, AC6 clear responsive feedback. Valid coordinates now=540, start=660, end=720. Observed BUG-A: expected false to be true with bookings [{start:600,end:660}]. Observed BUG-B: availability is true with bookings [{start:600,end:630}], but array comparison fails because {start:660,end:720} was appended. Relevant code after AC1–AC3 checks: for (const b of bookings) { if (start <= b.end && end >= b.start) return false; } bookings.push({ start, end }); return true. Work from the supplied excerpt only.
+```
+
+Excerpt from the unchanged answer. The full transcript is in [chats/output-without-skill.md](chats/output-without-skill.md).
+
+```text
+Two independent defects explain the failures. The overlap check uses inclusive comparisons, so it rejects intervals that touch at an endpoint. The availability check also appends successful requests to the input array, which violates AC5.
+
+Use strict overlap comparisons and remove the append. Keep the AC1–AC3 checks in place.
+
+[…]
+```
+
+## 6. Task 5 — with the skill
+
+The [simulation wrapper](chats/simulation-setup.md) preceded the input below. The user questions are different and the supplied diagnostic context is identical.
+
+```text
+Use the bug-detector skill to diagnose the failed room-booking test.
+
+Context: AC1 future valid interval, AC2 at most 120 minutes, AC3 reject blocked, AC4 touching is allowed and overlap is not, AC5 preserve bookings, AC6 clear responsive feedback. Valid coordinates now=540, start=660, end=720. Observed BUG-A: expected false to be true with bookings [{start:600,end:660}]. Observed BUG-B: availability is true with bookings [{start:600,end:630}], but array comparison fails because {start:660,end:720} was appended. Relevant code after AC1–AC3 checks: for (const b of bookings) { if (start <= b.end && end >= b.start) return false; } bookings.push({ start, end }); return true. Work from the supplied excerpt only.
+```
+
+```text
+| Defect | Evidence | Root cause | Fix | Regression test |
 |---|---|---|---|---|
-| 1 | Two defects cause all 3 failures | both | ✅ correct | After both fixes: 16/16 |
-| 2 | `<=` makes touching a conflict (AC4) | both | ✅ correct | BUG-A red → green after only `<=`→`<` (`78a54fe`) |
-| 3 | `push` mutates input (AC6), causes BUG-B **and** T14 | both | ✅ correct | After fix A, T14 and BUG-B are still red (`run-4-after-fix-A.txt`), then green after removing `push` |
-| 4 | Fixing D1 alone does **not** fix T14 | with skill | ✅ correct | `run-4-after-fix-A.txt`: T14 is still × |
-| 5 | Buggy code also refuses 480–540 (touching before) | without | ✅ correct | Probe on buggy code: returns `false` |
-| 6 | Minimal patch = 2 lines | both | ✅ correct | `canBook` diff vs provided: 1 line changed and 1 line deleted |
-| 7 | One-minute overlaps 599–660 and 700–781 must still be refused | both | ✅ correct | Probe on fixed code: `false` and `false` |
-| 8 | 600–780 (fills the gap) and 720–780 (touching) are allowed | both | ✅ correct | Probe on fixed code: `true` |
-| 9 | Frozen array: no throw after fix | both | ✅ correct | Probe on fixed code |
-| 10 | Removing the cast lets `readonly` catch mutation at compile time | without | ✅ correct | Without `as Booking[]`, `bookings.push` is a TS error on `readonly Booking[]` |
-| 11 | Hypothesis: some passing tests may share one array or depend on order | with skill | ❌ **refuted** | Every test calls `fixture()` fresh, and `vitest --sequence.shuffle` passes 16/16. The hypothesis was a reasonable thing to check, but it is wrong for this code. |
-| 12 | Hypothesis: callers may rely on the push to save bookings | with skill | ➖ not applicable | `canBook` has no other callers in this project (`grep`). In a real app this check would matter. |
-| 13 | Suggests a new `addBooking` returning a new array | with skill | ➖ out of scope | Not needed for the fix. Adding it would break the "one minimal change" rule. |
-| 14 | T14's root cause is the push, not timing or randomness | both | ✅ correct | The code is deterministic. Only state can change the answer between calls. |
+| BUG-A · AC4 rejects a touching booking | With `now = 540`, an existing booking of `600–660`, and a request for `660–720`, the function returns `false`. AC4 expects `true`. | The overlap check uses `<=` and `>=`, so equality at an endpoint counts as overlap. | Use `start < b.end && end > b.start`. | With the same booking and request, expect `true`. With a request for `659–720`, expect `false`. |
+| BUG-B · AC5 mutates the bookings array | With an existing booking of `600–630` and a request for `660–720`, the function returns `true` and appends `{ start: 660, end: 720 }`. | `bookings.push({ start, end })` mutates the caller’s array on the success path. | Remove the `push` from the availability check and keep `return true`. | Expect `true` and verify the original array still equals `[{ start: 600, end: 630 }]`. |
 
-**Judgement.** Both chats reached the same, correct root causes and the same minimal 2-line patch, so on this input the skill did **not** change *what* was found. It changed *how the answer was organised*. The with-skill answer separated confirmed defects from hypotheses (skill step 4), and it was the only one to make the testable prediction in row 4. It also produced the only wrong statement in either answer, hypothesis 11, but it was labelled as a hypothesis, so nobody would act on it unchecked. The plain answer gave ready-to-paste test code; the skill answer gave a table I would still have to turn into code.
-
-**A real limitation of this comparison.** The failing test names already contain the words "BUG-A touching endpoints" and "BUG-B … does not change the bookings array", and the AC list states AC4 and AC6. **The input largely gives the answer away**, so any competent model finds both bugs with or without a skill. Other limits: this was one run per condition with the same underlying model, and the "installed" skill was a simulation. Run on an input with neutral test names, or with only T14's failure, the comparison would say more about the skill.
-
-## 8. Repair
-
-One minimal change per bug, each in its own commit, each **after** its failing test (`de16e94`).
-
-**BUG-A**, commit `78a54fe`:
-```diff
--    if (request.start <= b.end && b.start <= request.end) return false;
-+    if (request.start < b.end && b.start < request.end) return false;
+Both defects follow directly from the supplied excerpt. No code was edited.
 ```
-Run: BUG-A ✓; T14 × and BUG-B × remain, as expected (`evidence/run-4-after-fix-A.txt`).
 
-![after A](evidence/run-4-after-fix-A.png)
+The environment did not show an installed skill invocation. This was a simulated procedure.
 
-**BUG-B**, commit `379e9f5`:
-```diff
--  (bookings as Booking[]).push(request);
+## 7. Comparison — judged against the actual code
+
+| Criterion | No skill | With skill |
+| --- | --- | --- |
+| Correct root cause | Both causes match the source and before-fix observations. | Both causes match the source and are tied explicitly to AC4 and AC5. |
+| Reproducible test | Gives concrete touching, free and overlapping intervals. | Pairs each reproduced input with the expected result and checks array equality separately. |
+| Minimal proposed patch | Logic is minimal. The example renames the loop variable, which the patch keeps unchanged. | Directly replaces the two operators and removes the append. |
+| Unsupported claims | Makes no test execution claim and identifies AC6 as requiring UI evidence. | Makes no test execution claim. The rejection and mutation follow from inspection and the red runs. |
+| Clarity of explanation | Short narrative and a boundary table. | The defect-to-test table links each fact to an independent regression. |
+
+Both found BUG-A and BUG-B. The skill procedure made the findings easier to compare, with no demonstrated correctness difference in this pair of sessions.
+
+## 8. Task 6 — repair and regression
+
+### 8.1 The BUG-A patch
+
+```text
+diff --git a/week-08/app/src/booking.ts b/week-08/app/src/booking.ts
+index d0032d1..738d90f 100644
+--- a/week-08/app/src/booking.ts
++++ b/week-08/app/src/booking.ts
+@@ -10,7 +10,7 @@ export function canBook({ start, end, now, blocked, bookings }: {
+   if (end - start > 120) return false;
+   if (blocked) return false;
+   for (const b of bookings) {
+-    if (start <= b.end && end >= b.start) return false;
++    if (start < b.end && end > b.start) return false;
+   }
+   // keep the room's list current with the slot that was just found free
+   bookings.push({ start, end });
 ```
-Run: **16/16 passed**. `tsc` is clean, and the suite also passes with `--sequence.shuffle` (`evidence/run-5-final.txt`).
 
-![final](evidence/run-5-final.png)
+The targeted regression passed. The complete suite still had failures in T14 and BUG-B, so the first patch did not mask the second bug.
 
-`canBook` now differs from the provided version in **2 lines**, inside the 1–4 limit. T01–T14 are unchanged and BUG-A and BUG-B are present. `python3 tools/self_check.py` reports **47/47** checks passing.
+```text
 
-I did not add the chats' extra tests, such as the frozen array and one-minute overlaps, to the suite. I verified them as probes, but the lab asks for the two regression tests and a minimal change.
+> smart-campus-availability@0.0.0 test
+> vitest run -t BUG-A
 
-## 9. Reflection
 
-> ✏️ **DRAFT — this section must be your own. Rewrite it; don't submit this text as is.**
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
 
-- The Week 07 suite was green yet missed BUG-A completely. It never tested a boundary of the overlap rule. Green tests only mean the cases I thought of pass.
-- Writing the BUG-B test taught more than fixing it. My first test failed, but for the wrong reason, because BUG-A blocked the path to the `push`. From now on I read *why* a test fails, not just that it fails.
-- The skill mostly gave structure: confirmed vs hypothesis, and one table. It did not add insight here, because the input already named the bugs.
-- The `as Booking[]` cast is the real smell. It is what let BUG-B compile at all.
+ ✓ src/booking.test.ts (19 tests | 18 skipped) 1ms
 
-## 10. Honesty and evidence
+ Test Files  1 passed (1)
+      Tests  1 passed | 18 skipped (19)
+   Start at  13:59:21
+   Duration  235ms (transform 37ms, setup 0ms, collect 37ms, tests 1ms, environment 0ms, prepare 50ms)
 
-> ✏️ **DRAFT — confirm each line is true for you, then rewrite in your own words.**
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+```
 
-- **AI did the work.** Claude did the setup, tests, patches, chat runs, evidence images and the first draft of this report; see `AI_USAGE.md`. I reviewed the patch and the report.
-- **Reconstructed sources.** The Week 07 app and suite and the buggy `canBook` are reconstructed, not taken from `Week_08.zip`.
-- **No install screenshot.** The skill was **not** installed in an assistant UI. The prompt-only simulation was used and is declared in §4.
-- **Rendered images.** The images in `evidence/*.png` are **rendered from the raw test logs** (`evidence/*.txt`) by a script, not screen captures. Their text is the real output; the window frame is cosmetic.
-- **Official checkers not run.** **NOT RUN:** `tests/check_debugging.py` (31 checks) and `tests/validate_submission.py`. They ship in `Week_08.zip`, which was not available. The substitute, `tools/self_check.py`, checks the rules the handout lists and passes 47/47.
-- **One recorded-input correction.** The chat inputs were first saved in a longer form than what was actually sent. The files were corrected to the exact text sent before anything was committed.
+### 8.2 The BUG-B patch and the final run
+
+```text
+diff --git a/week-08/app/src/booking.ts b/week-08/app/src/booking.ts
+index 738d90f..29f12b5 100644
+--- a/week-08/app/src/booking.ts
++++ b/week-08/app/src/booking.ts
+@@ -12,7 +12,5 @@ export function canBook({ start, end, now, blocked, bookings }: {
+   for (const b of bookings) {
+     if (start < b.end && end > b.start) return false;
+   }
+-  // keep the room's list current with the slot that was just found free
+-  bookings.push({ start, end });
+   return true;
+ }
+```
+
+Removed the mutating statement and its misleading comment. The targeted BUG-B test passed. The following full suite then ran with all tests enabled.
+
+```text
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
+
+ ✓ src/booking.test.ts (19 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  13:59:22
+   Duration  157ms (transform 28ms, setup 0ms, collect 26ms, tests 3ms, environment 0ms, prepare 39ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+```
+
+The TypeScript and Vite build passed. Chromium confirmed available and blocked feedback, including a 393 px phone viewport. See [official-build.txt](evidence/official-build.txt) and [official-browser.txt](evidence/official-browser.txt).
+
+## 9. What still fails, and what AI-assisted debugging cannot do
+
+### 9.1 Checks I am keeping as FAIL or ERROR
+
+| Check | Why it stays |
+| --- | --- |
+| None | Official automated checks are recorded in submission.yml. The original Week 07 project remains unavailable. |
+
+### 9.2 One limitation of AI-assisted debugging
+
+Both assistants reached the right diagnosis from excerpts that already showed the suspect code and failures. That comparison does not measure whether the skill would help an agent independently locate those lines in a larger repository or discover a new defect without hints.
+
+## 10. Conclusion (80–150 words)
+
+The simulated skill made the diagnosis easier to review because its evidence table paired the endpoint conflict and the mutation with separate checks. It did not change which defects were found, and the plain answer also proposed a valid minimal repair. The tests show that the touching request changes from unavailable to available after the first edit, while the independently available request keeps changing its input array until the second edit. The final run shows that all nineteen cases pass, and the browser check confirms the tested feedback path at one phone width. Neither result establishes that a skill was installed or that the same workflow would diagnose an undisclosed defect in a different project.
