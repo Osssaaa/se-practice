@@ -3,7 +3,7 @@ export type BookingRequest = {
   end: number;
   now: number;
   blocked: boolean;
-  bookings: { start: number; end: number }[];
+  bookings: readonly { start: number; end: number }[];
 };
 
 export type ReasonCode =
