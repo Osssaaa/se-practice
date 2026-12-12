@@ -1,0 +1,70 @@
+diff --git a/week-10/app/src/App.tsx b/week-10/app/src/App.tsx
+index 4e46329..cc8351f 100644
+--- a/week-10/app/src/App.tsx
++++ b/week-10/app/src/App.tsx
+@@ -1,18 +1,13 @@
+ import { useState } from 'react';
+-import { canBook } from './booking';
++import { availabilityMessage } from './availability';
+ 
+ const bookings = [{ start: 600, end: 660 }];
+-const toMinutes = (time: string) => {
+-  const [hour, minute] = time.split(':').map(Number);
+-  return hour * 60 + minute;
+-};
+-
+ export default function App() {
+   const [start, setStart] = useState('11:00');
+   const [end, setEnd] = useState('12:00');
+   const [blocked, setBlocked] = useState(false);
+   const [checked, setChecked] = useState(false);
+-  const available = checked && canBook({ start: toMinutes(start), end: toMinutes(end), now: 540, blocked, bookings });
++  const message = checked && availabilityMessage(start, end, { now: 540, blocked, bookings });
+ 
+   return (
+     <main>
+@@ -24,7 +19,7 @@ export default function App() {
+       </div>
+       <label className="blocked"><input type="checkbox" checked={blocked} onChange={event => setBlocked(event.target.checked)} /> Room blocked</label>
+       <button type="button" onClick={() => setChecked(true)}>Check availability</button>
+-      {checked && <p role="status">{available ? 'Available' : 'Unavailable'}</p>}
++      {checked && <p role="status">{message}</p>}
+     </main>
+   );
+ }
+diff --git a/week-10/app/src/availability.test.ts b/week-10/app/src/availability.test.ts
+new file mode 100644
+index 0000000..c193a2a
+--- /dev/null
++++ b/week-10/app/src/availability.test.ts
+@@ -0,0 +1,8 @@
++import { expect, test } from 'vitest';
++import { availabilityMessage } from './availability';
++
++test('R2 asks for a time when either input is empty', () => {
++  const schedule = { now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] };
++  expect(availabilityMessage('', '12:00', schedule)).toBe('Enter a start and end time.');
++  expect(availabilityMessage('11:00', '', schedule)).toBe('Enter a start and end time.');
++});
+diff --git a/week-10/app/src/availability.ts b/week-10/app/src/availability.ts
+new file mode 100644
+index 0000000..df8a5fa
+--- /dev/null
++++ b/week-10/app/src/availability.ts
+@@ -0,0 +1,16 @@
++import { canBook } from './booking';
++
++type Schedule = Omit<Parameters<typeof canBook>[0], 'start' | 'end'>;
++
++function toMinutes(time: string): number {
++  const [hour, minute] = time.split(':').map(Number);
++  return hour * 60 + minute;
++}
++
++export function availabilityMessage(start: string, end: string, schedule: Schedule): string {
++  if (!start || !end) return 'Enter a start and end time.';
++
++  return canBook({ ...schedule, start: toMinutes(start), end: toMinutes(end) })
++    ? 'Available'
++    : 'Unavailable';
++}

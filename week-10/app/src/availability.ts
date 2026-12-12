@@ -8,6 +8,8 @@ function toMinutes(time: string): number {
 }
 
 export function availabilityMessage(start: string, end: string, schedule: Schedule): string {
+  if (!start || !end) return 'Enter a start and end time.';
+
   return canBook({ ...schedule, start: toMinutes(start), end: toMinutes(end) })
     ? 'Available'
     : 'Unavailable';
