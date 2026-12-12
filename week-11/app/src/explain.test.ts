@@ -61,3 +61,27 @@ test('E9 F4: simulated adapter error falls back to the deterministic reason', as
   const result = await explainAvailability(input(), async () => { throw new Error('test adapter failure'); });
   expect(result).toEqual({ explanation: 'Available because the room is free.', source: 'fallback' });
 });
+
+test('V1: matching status with the wrong reason is rejected', async () => {
+  const result = await explainAvailability(input('11:00', '12:00', true),
+    async () => ({ explanation: 'Unavailable because the request overlaps an existing booking.' }));
+  expect(result).toEqual({ explanation: 'Unavailable because the room is blocked.', source: 'fallback' });
+});
+
+test('V2: an invented time in words is rejected', async () => {
+  const result = await explainAvailability(input('11:00', '11:30'),
+    async () => ({ explanation: 'Available because the room is free until noon.' }));
+  expect(result).toEqual({ explanation: 'Available because the room is free.', source: 'fallback' });
+});
+
+test('V3: a settled adapter clears its deadline timer', async () => {
+  vi.useFakeTimers();
+  try {
+    await explainAvailability(input());
+    expect(vi.getTimerCount()).toBe(0);
+    await explainAvailability(input(), async () => { throw new Error('test adapter failure'); });
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    vi.useRealTimers();
+  }
+});
