@@ -1,0 +1,9 @@
+* a961c4b (fix/duration-feedback) Explain the limit and next step for long requests (#12)
+* b02eb75 Test actionable feedback for a 121-minute request (#13)
+* 9f592f1 (HEAD -> week-13) week-13: freeze Week 12 baseline and verify generated-file exclusions
+*   c09f567 (origin/main, work) Merge pull request #2 from Osssaaa/week-08
+|\  
+| * 81d8faa Match submission.yml to course format; update commit hashes and name in report
+| * 278777b Add lab report, AI_USAGE, submission.yml, PR description, self-check script and rendered evidence
+| * 379e9f5 Fix BUG-B: remove push so canBook never changes the bookings array (AC6); suite 16/16
+| * 84fbe42 Add bug-detector skill (+zip) and the two diagnosis chats (inputs/outputs verbatim)

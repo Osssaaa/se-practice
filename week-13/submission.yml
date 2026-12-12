@@ -1,0 +1,41 @@
+schema: 1
+week: "13"
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  github: Osssaaa
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+project:
+  starting_point: week-12
+  baseline_commit: 9f592f1
+  language: ts
+workflow:
+  issues: [12, 13]
+  pull_request: 14
+  reviewer: MadiAdilet
+  reviewed_pr:
+  decision: no-merge
+counts:
+  cases_pass: 7
+  findings: 3
+  findings_confirmed: 3
+checker:
+  pass: 17
+  fail: 4
+  error: 0
+  commit: 1ffca11
+  known_fails: [A1, L1, L7, L8]
+review_findings:
+  - C2 verified that exactly 120 minutes is still available when the room is free.
+  - C3 retained too_long and added the submitted duration and corrective action.
+  - C7 verified that both fixed bookings remain unchanged.
+  - The merge gate is open because formal approval of PR 14 is still pending after two replies.
+honesty:
+  not_self_approved: yes
+  reviewer_never_pushed: yes
+  booking_decisions_unchanged: yes
+  merged_only_through_gate: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

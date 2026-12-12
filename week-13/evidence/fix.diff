@@ -1,0 +1,43 @@
+diff --git a/week-13/app/src/comparison.test.ts b/week-13/app/src/comparison.test.ts
+index 7ebbc4b..caeed5f 100644
+--- a/week-13/app/src/comparison.test.ts
++++ b/week-13/app/src/comparison.test.ts
+@@ -31,3 +31,11 @@ test('Malformed or out-of-day input is invalid before booking checks', () => {
+   expect(run('23:30', '31', false).reasonCode).toBe('invalid_time');
+   expect(run('23:30', '30', false).reasonCode).toBe('available');
+ });
++
++test('C3: 121 minutes stays too_long and gives an actionable limit', () => {
++  expect(run('11:30', '121', false)).toEqual({
++    isAvailable: false,
++    reasonCode: 'too_long',
++    message: 'You entered 121 minutes. Choose 120 minutes or less.',
++  });
++});
+diff --git a/week-13/app/src/comparison.ts b/week-13/app/src/comparison.ts
+index 70bee82..2512f43 100644
+--- a/week-13/app/src/comparison.ts
++++ b/week-13/app/src/comparison.ts
+@@ -30,11 +30,10 @@ export function validateRequest(input: ComparisonInput): BookingRequest | undefi
+   return { start, end: start + duration, now: clockMinutes(input.now), blocked: input.roomBlocked, bookings: input.bookings };
+ }
+ 
+-const messages: Record<ReasonCode, string> = {
++const messages: Record<Exclude<ReasonCode, 'too_long'>, string> = {
+   available: 'Room A-101 is available for this interval.',
+   invalid_time: 'Enter valid times and a positive whole-minute duration within the day.',
+   past_time: 'Choose a start time later than the current time.',
+-  too_long: 'The duration cannot exceed 120 minutes.',
+   room_blocked: 'Room A-101 is blocked.',
+   overlap: 'The interval overlaps an existing booking.',
+ };
+@@ -42,5 +41,8 @@ const messages: Record<ReasonCode, string> = {
+ export function checkAvailability(input: ComparisonInput) {
+   const request = validateRequest(input);
+   const reasonCode = request ? availabilityReason(request) : 'invalid_time';
+-  return { isAvailable: reasonCode === 'available', reasonCode, message: messages[reasonCode] };
++  const message = reasonCode === 'too_long'
++    ? `You entered ${input.durationMinutes} minutes. Choose 120 minutes or less.`
++    : messages[reasonCode];
++  return { isAvailable: reasonCode === 'available', reasonCode, message };
+ }

@@ -1,0 +1,7 @@
+C1 invalid_time | Enter valid times and a positive whole-minute duration within the day.
+C2 available | Room A-101 is available for this interval.
+C3 too_long | You entered 121 minutes. Choose 120 minutes or less.
+C4 overlap | The interval overlaps an existing booking.
+C5 room_blocked | Room A-101 is blocked.
+C6 available | Room A-101 is available for this interval.
+C7 unchanged | B1 600–660 and B2 840–900.
