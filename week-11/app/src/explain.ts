@@ -58,11 +58,16 @@ export async function explainAvailability(
     return { explanation: 'Enter a valid room and time range to get an explanation.', source: 'fallback' };
   }
   const fallback = { explanation: messages[input.reasonCode], source: 'fallback' } as const;
+  let timer: ReturnType<typeof setTimeout> | undefined;
   try {
-    const timeout = new Promise<undefined>(resolve => setTimeout(resolve, timeoutMs));
+    const timeout = new Promise<undefined>(resolve => {
+      timer = setTimeout(resolve, timeoutMs);
+    });
     const output = await Promise.race([adapter({ ...input }), timeout]);
     return validOutput(output, input) ? { explanation: output.explanation, source: 'generated' } : fallback;
   } catch {
     return fallback;
+  } finally {
+    clearTimeout(timer);
   }
 }
