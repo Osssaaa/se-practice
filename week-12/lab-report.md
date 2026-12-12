@@ -53,35 +53,33 @@ The command you ran and its **real** output, before any change. A project with n
 
 ### 3.1 The user story
 
-<!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check a room for a start time and duration so that I can choose an available slot.
 
 ### 3.2 SC1–SC6, for both builds
 
-How each build will **show** the criterion: the field, the message, the rule.
-
-| ID | Criterion (the deck's) | Code-based build | Low-code build |
+| ID | Criterion | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | Compare start with now in booking.ts | Compare parsed minute values in the flow |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | Validate whole minutes, then apply existing limit | Validate whole minutes, then apply the same limit |
+| SC3 | Overlapping bookings are unavailable. | Strict interval comparison in booking.ts | Strict endpoint comparisons against the catalog |
+| SC4 | Blocked room is unavailable. | Use roomBlocked before scanning bookings | Use roomBlocked before scanning bookings |
+| SC5 | Display a clear decision without changing existing bookings. | Display the verdict and use the read-only schedule | Display the verdict and read the fixed catalog on each check |
+| SC6 | Invalid input receives understandable feedback. | Show a reason and instruction | Show the same reason and instruction |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| start | HH:MM in the day | Start time control | Start time control |
+| durationMinutes | Positive whole minutes fitting in the day | Numeric text control | Numeric text control |
+| roomBlocked | Boolean yes or no | Blocked checkbox | Blocked checkbox |
+| now | HH:MM in the day | Current-time control, default 09:00 | Current-time control, default 09:00 |
+| bookings | Fixed B1 10:00–11:00 and B2 14:00–15:00 | Frozen TypeScript fixture | Read-only flow catalog |
+| isAvailable | Boolean | Result returned by the rule adapter | Boolean response property |
+| reasonCode | One of six fixed reason codes | Labelled text in result | Labelled text in result |
+| message | Clear sentence | React-rendered text | Browser text node |
 
----
+Precedence is invalid_time → past_time → too_long → room_blocked → overlap → available. A touching endpoint is permitted.
 
 ## 4. Task 3 — the code-based build
 
@@ -176,14 +174,14 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | ID | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | |
-| T2 | | | | | | |
-| T3 | | | | | | |
-| T4 | | | | | | |
-| T5 | | | | | | |
-| T6 | | | | | | |
-| T7 | | | | | | |
-| T8 | | | | | | |
+| T1 | 11:30, 60 min | Available · available | | | | |
+| T2 | 10:30, 60 min | Unavailable · overlap | | | | |
+| T3 | 11:30, 60 min, blocked = yes | Unavailable · room_blocked | | | | |
+| T4 | 11:30, 0 min | validation error · invalid_time | | | | |
+| T5 | 11:30, 121 min | validation error · too_long | | | | |
+| T6 | 08:00, 30 min | validation error · past_time | | | | |
+| T7 | 13:00, 60 min (ends when B2 starts) | Available · available | | | | |
+| T8 | run T1–T7, then look at the bookings | still exactly B1 and B2 · unchanged | | | | |
 
 ---
 
