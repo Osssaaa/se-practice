@@ -39,18 +39,18 @@ say what you changed.
 
 | Case | First run | Final run | What you changed |
 | --- | --- | --- | --- |
-| S01 | | | |
-| S02 | | | |
-| S03 | | | |
-| S04 | | | |
-| S05 | | | |
-| S06 | | | |
-| S07 | | | |
-| S08 | | | |
-| S09 | | | |
-| S10 | | | |
-| S11 | | | |
-| S12 | | | |
+| S01 | PASS | Pending | Pending |
+| S02 | PASS | Pending | Pending |
+| S03 | PASS | Pending | Pending |
+| S04 | PASS | Pending | Pending |
+| S05 | FAIL (accepted) | Pending | Pending |
+| S06 | PASS | Pending | Pending |
+| S07 | PASS | Pending | Pending |
+| S08 | PASS | Pending | Pending |
+| S09 | PASS | Pending | Pending |
+| S10 | PASS | Pending | Pending |
+| S11 | PASS | Pending | Pending |
+| S12 | PASS | Pending | Pending |
 
 ## 4. Function calling — what the model wrote
 
