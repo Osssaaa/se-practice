@@ -7,3 +7,7 @@ h1 { margin-top: 0; line-height: 1.18; }
 input, button { font: inherit; accent-color: #145c54; }
 button { display: block; margin-top: 16px; padding: 9px 14px; border: 0; border-radius: 6px; color: white; background: #145c54; cursor: pointer; }
 [role=status] { font-weight: 700; }
+.explanation { margin-top: 20px; padding-top: 16px; border-top: 1px solid #ccd8df; }
+.explanation h2 { font-size: 1.05rem; margin-bottom: 4px; }
+.explanation p { margin-top: 4px; }
+button:disabled { opacity: .65; cursor: wait; }
