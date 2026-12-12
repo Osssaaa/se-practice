@@ -1,0 +1,59 @@
+
+> smart-campus-availability@0.0.0 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/se-practice/week-08/app
+
+ ❯ src/booking.test.ts (17 tests | 1 failed) 6ms
+   ✓ T01 free interval 1ms
+   ✓ T02 free interval between bookings 0ms
+   ✓ T03 identical booking conflicts 0ms
+   ✓ T04 overlap at start conflicts 0ms
+   ✓ T05 overlap at end conflicts 0ms
+   ✓ T06 enclosed request conflicts 0ms
+   ✓ T07 enclosing request conflicts 0ms
+   ✓ T08 a separate schedule can be free 0ms
+   ✓ T09 equal endpoints are invalid 0ms
+   ✓ T10 reversed endpoints are invalid 0ms
+   ✓ T11 start in the past is invalid 0ms
+   ✓ T12 end after midnight is invalid 0ms
+   ✓ T13 exactly 120 minutes is valid 0ms
+   × T14 availability is repeatable 4ms
+     → expected false to be true // Object.is equality
+   ✓ Blocked room is unavailable 0ms
+   ✓ 121 minutes is too long 0ms
+   ✓ An interval may end at midnight 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/booking.test.ts > T14 availability is repeatable
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/booking.test.ts:23:25
+     21|   const slot = { ...request(), bookings: [] };
+     22|   expect(canBook(slot)).toBe(true);
+     23|   expect(canBook(slot)).toBe(true);
+       |                         ^
+     24| });
+     25| test('Blocked room is unavailable', () => expect(canBook({ ...request(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  13:58:45
+   Duration  156ms (transform 27ms, setup 0ms, collect 26ms, tests 6ms, environment 0ms, prepare 38ms)
+
+npm notice
+npm notice New major version of npm available! 11.19.1 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice

@@ -1,3 +1,8 @@
-# Prompt-only simulation (declared)
+# Prompt-only simulation
 
-The skill was not installed through an assistant's skill UI. Both chats ran as **fresh Claude sessions with no shared context**, with tools disabled by instruction. The wrapper text around each user message was identical apart from one thing: in chat 2, the exact text of `skills/bug-detector/SKILL.md` was pre-loaded as "the following skill is installed and enabled in this chat". The user messages are in `input-without-skill.md` and `input-with-skill.md`. They differ only in the first line, which is the deck's question.
+Two fresh Codex review agents started without conversation history. The plain
+agent received the question and the diagnostic excerpt. The other received the
+same excerpt with the deck's skill question, preceded by the wrapper below.
+The platform did not install or invoke a skill.
+
+Prompt-only simulation setup, not part of the user input: follow the bug-detector skill procedure. 1. Read acceptance criteria, code, and observed failure. 2. Reproduce with the smallest deterministic input. 3. Identify the likely root cause and relevant lines. 4. Separate confirmed defects from hypotheses. 5. Suggest a minimal fix, but do not edit code yet. 6. Propose a regression test and expected result. 7. Output: defect | evidence | root cause | fix | test.

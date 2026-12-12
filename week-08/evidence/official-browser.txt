@@ -1,0 +1,1 @@
+Chromium: touching interval available; blocked interval unavailable; mobile verdict visible at 393px without horizontal overflow.

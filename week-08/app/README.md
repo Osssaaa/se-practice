@@ -1,6 +1,6 @@
-# Smart Campus booking — Week 07
+# Smart Campus room availability
 
-`canBook(bookings, request)` decides whether a room can be booked (AC1–AC6 are in `src/booking.ts`).
-
-    npm install
-    npm test      # T01–T14
+From this directory, install with `npm ci`. Run `npm test` for the booking
+checks and `npm run build` for TypeScript and the production bundle. Run
+`npm run dev` and open the local Vite URL to check fictional intervals in one room.
+The app uses a fixed clock of 09:00, with a 10:00–11:00 existing booking.
