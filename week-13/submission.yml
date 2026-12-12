@@ -14,7 +14,7 @@ project:
 workflow:
   issues: [12, 13]
   pull_request: 14
-  reviewer:
+  reviewer: MadiAdilet
   reviewed_pr:
   decision: no-merge
 counts:
@@ -22,16 +22,16 @@ counts:
   findings: 3
   findings_confirmed: 3
 checker:
-  pass: 16
-  fail: 5
+  pass: 17
+  fail: 4
   error: 0
-  commit: 7d6d26d
-  known_fails: [A1, E3, L1, L7, L8]
+  commit: 1ffca11
+  known_fails: [A1, L1, L7, L8]
 review_findings:
   - C2 verified that exactly 120 minutes is still available when the room is free.
   - C3 retained too_long and added the submitted duration and corrective action.
   - C7 verified that both fixed bookings remain unchanged.
-  - The merge gate is open because no classmate has approved PR 14.
+  - The merge gate is open because formal approval of PR 14 is still pending after two replies.
 honesty:
   not_self_approved: yes
   reviewer_never_pushed: yes
