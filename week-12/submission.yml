@@ -1,0 +1,39 @@
+schema: 1
+week: "12"
+student:
+  name: Ospanali Nurtayev
+  student_id: "24B031938"
+  github: Osssaaa
+assistant:
+  tool: OpenAI Codex
+  model: not displayed
+project:
+  starting_point: week-11
+  baseline_commit: af08896
+  language: ts
+  lowcode_builder: Node-RED
+  lowcode_plan: free open-source self-hosted
+counts:
+  code_pass: 8
+  lowcode_pass: 8
+  lowcode_simulated: 0
+  claims_checked: 4
+decision:
+  recommended: code-based
+checker:
+  pass: 18
+  fail: 0
+  error: 0
+  commit: efe19ff
+  known_fails: []
+review_findings:
+  - T7 verified that an interval ending when B2 starts is available in both builds.
+  - T8 verified that B1 and B2 were unchanged after all seven availability checks.
+  - SC6 malformed duration values produced a clear invalid_time message without rendering the input as markup.
+honesty:
+  contract_before_build: yes
+  booking_rules_unchanged: yes
+  simulated_never_passed: yes
+  only_own_systems_tested: yes
+  outputs_unedited: yes
+  ai_usage_disclosed: yes

@@ -1,0 +1,245 @@
+[
+  {
+    "id": "week12",
+    "type": "tab",
+    "label": "Smart Campus availability"
+  },
+  {
+    "id": "page",
+    "type": "http in",
+    "z": "week12",
+    "name": "GET /",
+    "x": 140,
+    "y": 60,
+    "wires": [
+      [
+        "template"
+      ]
+    ],
+    "url": "/",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "check",
+    "type": "http in",
+    "z": "week12",
+    "name": "GET /check",
+    "x": 140,
+    "y": 170,
+    "wires": [
+      [
+        "catalog"
+      ]
+    ],
+    "url": "/check",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "schedule",
+    "type": "http in",
+    "z": "week12",
+    "name": "GET /bookings",
+    "x": 140,
+    "y": 230,
+    "wires": [
+      [
+        "catalog"
+      ]
+    ],
+    "url": "/bookings",
+    "method": "get",
+    "upload": false,
+    "swaggerDoc": ""
+  },
+  {
+    "id": "catalog",
+    "type": "change",
+    "z": "week12",
+    "name": "Load read-only bookings",
+    "x": 350,
+    "y": 190,
+    "wires": [
+      [
+        "route"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "bookings",
+        "pt": "msg",
+        "to": "[{\"start\":600,\"end\":660},{\"start\":840,\"end\":900}]",
+        "tot": "json"
+      }
+    ]
+  },
+  {
+    "id": "route",
+    "type": "switch",
+    "z": "week12",
+    "name": "Route check or schedule",
+    "x": 580,
+    "y": 190,
+    "wires": [
+      [
+        "validate"
+      ],
+      [
+        "read"
+      ]
+    ],
+    "property": "req.path",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "/check",
+        "vt": "str"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "false",
+    "repair": false,
+    "outputs": 2
+  },
+  {
+    "id": "read",
+    "type": "change",
+    "z": "week12",
+    "name": "Return schedule",
+    "x": 800,
+    "y": 255,
+    "wires": [
+      [
+        "json"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "bookings",
+        "tot": "msg"
+      }
+    ]
+  },
+  {
+    "id": "validate",
+    "type": "change",
+    "z": "week12",
+    "name": "Validate fields",
+    "x": 805,
+    "y": 150,
+    "wires": [
+      [
+        "decision"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "valid",
+        "pt": "msg",
+        "to": "(\n  $q := req.query;\n  ($type($q.start) = \"string\" and $type($q.now) = \"string\"\n  and $type($q.durationMinutes) = \"string\" and $type($q.roomBlocked) = \"string\")\n  ? ($exists($match($q.start, /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/))\n  and $exists($match($q.now, /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/))\n  and $exists($match($q.durationMinutes, /^[0-9]{1,4}$/))\n  and $q.roomBlocked in [\"true\", \"false\"])\n  : false\n)",
+        "tot": "jsonata"
+      }
+    ]
+  },
+  {
+    "id": "decision",
+    "type": "change",
+    "z": "week12",
+    "name": "Evaluate precedence",
+    "x": 985,
+    "y": 150,
+    "wires": [
+      [
+        "format"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "reasonCode",
+        "pt": "msg",
+        "to": "(\n  $q := req.query;\n  valid ? (\n    $minutes := function($t) { $number($substring($t, 0, 2)) * 60 + $number($substring($t, 3, 2)) };\n    $s := $minutes($q.start);\n    $n := $minutes($q.now);\n    $d := $number($q.durationMinutes);\n    $e := $s + $d;\n    $d = 0 or $e > 1440 ? \"invalid_time\" :\n    $s <= $n ? \"past_time\" :\n    $d > 120 ? \"too_long\" :\n    $q.roomBlocked = \"true\" ? \"room_blocked\" :\n    $count(bookings[$s < end and $e > start]) > 0 ? \"overlap\" :\n    \"available\"\n  ) : \"invalid_time\"\n)",
+        "tot": "jsonata"
+      }
+    ]
+  },
+  {
+    "id": "format",
+    "type": "change",
+    "z": "week12",
+    "name": "Build verdict JSON",
+    "x": 1180,
+    "y": 150,
+    "wires": [
+      [
+        "json"
+      ]
+    ],
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "(\n  $messages := {\n    \"available\": \"Room A-101 is available for this interval.\",\n    \"invalid_time\": \"Enter valid times and a positive whole-minute duration within the day.\",\n    \"past_time\": \"Choose a start time later than the current time.\",\n    \"too_long\": \"The duration cannot exceed 120 minutes.\",\n    \"room_blocked\": \"Room A-101 is blocked.\",\n    \"overlap\": \"The interval overlaps an existing booking.\"\n  };\n  {\"isAvailable\": reasonCode = \"available\", \"reasonCode\": reasonCode, \"message\": $lookup($messages, reasonCode)}\n)",
+        "tot": "jsonata"
+      }
+    ]
+  },
+  {
+    "id": "json",
+    "type": "http response",
+    "z": "week12",
+    "name": "Return JSON",
+    "x": 1360,
+    "y": 205,
+    "wires": [],
+    "statusCode": "",
+    "headers": {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store"
+    }
+  },
+  {
+    "id": "template",
+    "type": "template",
+    "z": "week12",
+    "name": "Render form controls",
+    "x": 380,
+    "y": 60,
+    "wires": [
+      [
+        "html"
+      ]
+    ],
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "handlebars",
+    "syntax": "plain",
+    "template": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Smart Campus \u00b7 Node-RED</title><style>:root { font-family: system-ui, sans-serif; color: #172536; background: #edf3f4; }\n* { box-sizing: border-box; }\nbody { margin: 0; padding: 28px 16px; }\nmain { margin: 5vh auto; max-width: 700px; padding: clamp(18px, 5vw, 40px); background: white; border: 1px solid #cbd9df; border-radius: 18px; }\nh1 { margin: 2px 0 8px; line-height: 1.14; letter-spacing: -.025em; font-size: clamp(1.8rem, 5vw, 2.65rem); }\n.eyebrow { color: #146258; font-weight: 750; margin: 0; }\n.room { color: #43566a; margin: 0; }\n.times { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 24px 0 12px; }\n.times label { display: grid; gap: 5px; font-weight: 600; }\n.times input { min-width: 0; width: 100%; padding: 8px; border: 1px solid #b8c8d2; border-radius: 7px; color: inherit; }\ninput, button { font: inherit; accent-color: #145c54; }\nbutton { display: block; margin-top: 16px; padding: 10px 14px; border: 0; border-radius: 7px; color: white; background: #145c54; cursor: pointer; font-weight: 700; }\n.result { border-radius: 8px; padding: 12px 14px; margin-top: 18px; background: #edf3f7; }\n.result.available { background: #e2f4eb; }\n.result.unavailable { background: #faece6; }\n.result code { margin-left: 9px; overflow-wrap: anywhere; }\n.result p { margin: 6px 0 0; }\n.schedule { border-top: 1px solid #ccd8df; margin-top: 24px; padding-top: 12px; }\nh2 { font-size: 1.12rem; margin: 0; }\nul { padding-left: 22px; }\n:focus-visible { outline: 2px solid #145c54; outline-offset: 3px; }\n@media (max-width: 480px) {\n  main { margin: 0 auto; }\n  .times { grid-template-columns: 1fr; }\n}\n[hidden]{display:none!important}</style>\n<main><p class=\"eyebrow\">Smart Campus</p><h1>Check room availability</h1><p class=\"room\">Room A-101</p>\n<form><div class=\"times\"><label>Start<input type=\"time\" name=\"start\" value=\"11:30\"></label>\n<label>Duration (minutes)<input inputmode=\"numeric\" name=\"durationMinutes\" value=\"60\"></label>\n<label>Current time<input type=\"time\" name=\"now\" value=\"09:00\"></label></div>\n<label><input type=\"checkbox\" name=\"roomBlocked\"> Room blocked</label><button type=\"submit\">Check availability</button></form>\n<div class=\"result\" role=\"status\" hidden><strong data-available></strong><code data-reason></code><p data-message></p></div>\n<section class=\"schedule\" aria-labelledby=\"schedule\"><h2 id=\"schedule\">Existing bookings</h2><ul id=\"bookings\"></ul></section></main>\n<script>\nconst form = document.querySelector('form');\nconst result = document.querySelector('.result');\nconst available = document.querySelector('[data-available]');\nconst reason = document.querySelector('[data-reason]');\nconst message = document.querySelector('[data-message]');\nlet requestId = 0;\nform.addEventListener('input', () => { requestId++; result.hidden = true; });\nform.addEventListener('submit', async event => {\n  event.preventDefault();\n  const id = ++requestId;\n  const query = new URLSearchParams(new FormData(form));\n  query.set('roomBlocked', String(form.elements.roomBlocked.checked));\n  try {\n    const response = await fetch('/check?' + query);\n    if (!response.ok) throw new Error('Check failed');\n    const data = await response.json();\n    if (id !== requestId) return;\n    available.dataset.available = String(data.isAvailable);\n    available.textContent = data.isAvailable ? 'Available' : 'Unavailable';\n    reason.textContent = data.reasonCode;\n    message.textContent = data.message;\n    result.className = 'result ' + (data.isAvailable ? 'available' : 'unavailable');\n  } catch {\n    if (id !== requestId) return;\n    available.textContent = 'Check failed';\n    delete available.dataset.available;\n    reason.textContent = '';\n    message.textContent = 'The local flow could not be reached. Try again.';\n    result.className = 'result';\n  }\n  result.hidden = false;\n});\nconst format = value => [Math.floor(value / 60), value % 60].map(part => String(part).padStart(2, '0')).join(':');\nconst list = document.querySelector('#bookings');\nfetch('/bookings').then(async response => {\n  if (!response.ok) throw new Error('Schedule unavailable');\n  const bookings = await response.json();\n  for (const [index, booking] of bookings.entries()) {\n    const item = document.createElement('li');\n    item.dataset.booking = booking.start + '-' + booking.end;\n    item.textContent = 'B' + (index + 1) + ' \u00b7 ' + format(booking.start) + '\u2013' + format(booking.end);\n    list.append(item);\n  }\n}).catch(() => { list.textContent = 'Schedule could not be loaded.'; });\n</script></html>\n",
+    "output": "str"
+  },
+  {
+    "id": "html",
+    "type": "http response",
+    "z": "week12",
+    "name": "Return form",
+    "x": 610,
+    "y": 60,
+    "wires": [],
+    "statusCode": "",
+    "headers": {
+      "Content-Type": "text/html; charset=utf-8"
+    }
+  }
+]
