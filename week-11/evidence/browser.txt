@@ -1,0 +1,1 @@
+Browser verified generated explanation, stale result suppression, simulated fallback and unchanged deterministic verdicts. No horizontal overflow at 393 px.
