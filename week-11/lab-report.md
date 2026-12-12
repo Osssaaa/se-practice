@@ -59,44 +59,37 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ### 3.1 The user story
 
-<!-- The deck's sentence, exactly. -->
+As a student, I want a short explanation of room availability so I understand the decision.
 
 ### 3.2 The contract
 
-One row per field. **Validation** is what you reject, and how.
-
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| roomLabel | input | string, 1–60 characters trimmed | Reject missing or overlong labels. |
+| start | input | HH:MM | Enforce day range and exact format. |
+| end | input | HH:MM | Enforce day range and exact format, including 24:00 for the end. |
+| isAvailable | input | boolean | Must match the deterministic reason. |
+| reasonCode | input | enum | available, invalid_time, past_time, too_long, room_blocked or overlap. |
+| explanation | output | string | Nonblank, at most 280 characters and two sentences. Check agreement and never add a time. |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
-F1–F5 (README §3.4), then what the student sees in each failure:
+F1 Existing availability and overlap rules remain unchanged.
+F2 The explanation agrees with the deterministic result; no invented booking details.
+F3 Empty, malformed or overly long input is rejected.
+F4 API timeout, error or unavailable key produces a safe fallback.
+F5 A user can distinguish generated explanation from confirmed booking status.
 
-<!-- Write below this line -->
-
-| Failure | What the student sees |
+| Failure | Student feedback |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input | A safe deterministic message; the adapter is not called. |
+| Timeout | A local reason-based explanation. |
+| Adapter error | The same local reason-based explanation. |
+| Contradictory or invented details | Reject the entire reply and show the local explanation. |
 
 ### 3.4 The flow
 
-A written flow with arrows (`->`), or a diagram in a code block. Name your checker function and the
-adapter, and say which one decides availability.
-
-```text
-(paste here)
-```
-
----
+Time fields → canBook and availabilityReason → deterministic status → optional Explain button → explainAvailability → mockAdapter with a deadline → validate or fallback → labelled generated explanation. The rule engine alone decides availability.
 
 ## 4. Task 3 — build it with an AI assistant
 
